@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" class="svg-blossom">
+  <defs>
+    <radialGradient id="sakuraGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5F7" />
+      <stop offset="40%" stop-color="#FFD1DC" />
+      <stop offset="85%" stop-color="#FF99AC" />
+      <stop offset="100%" stop-color="#F472B6" />
+    </radialGradient>
+    <filter id="sakuraGlow">
+      <feGaussianBlur stdDeviation="1.5" result="glow"/>
+      <feComposite in="SourceGraphic" in2="glow" operator="over"/>
+    </filter>
+  </defs>
+  
+  <g filter="url(#sakuraGlow)">
+    <!-- 5 Petals with notched tips -->
+    <!-- Top Petal -->
+    <path d="M50 50 C40 30 38 10 46 6 C48 5 50 10 50 10 C50 10 52 5 54 6 C62 10 60 30 50 50 Z" fill="url(#sakuraGrad)"/>
+    <!-- Top Right Petal -->
+    <g transform="rotate(72 50 50)">
+      <path d="M50 50 C40 30 38 10 46 6 C48 5 50 10 50 10 C50 10 52 5 54 6 C62 10 60 30 50 50 Z" fill="url(#sakuraGrad)"/>
+    </g>
+    <!-- Bottom Right Petal -->
+    <g transform="rotate(144 50 50)">
+      <path d="M50 50 C40 30 38 10 46 6 C48 5 50 10 50 10 C50 10 52 5 54 6 C62 10 60 30 50 50 Z" fill="url(#sakuraGrad)"/>
+    </g>
+    <!-- Bottom Left Petal -->
+    <g transform="rotate(216 50 50)">
+      <path d="M50 50 C40 30 38 10 46 6 C48 5 50 10 50 10 C50 10 52 5 54 6 C62 10 60 30 50 50 Z" fill="url(#sakuraGrad)"/>
+    </g>
+    <!-- Top Left Petal -->
+    <g transform="rotate(288 50 50)">
+      <path d="M50 50 C40 30 38 10 46 6 C48 5 50 10 50 10 C50 10 52 5 54 6 C62 10 60 30 50 50 Z" fill="url(#sakuraGrad)"/>
+    </g>
+    
+    <!-- Flower Center Stamen -->
+    <circle cx="50" cy="50" r="7" fill="#F43F5E" opacity="0.8"/>
+    <circle cx="50" cy="50" r="4" fill="#FFE4E6"/>
+    <!-- Little Stamen tips -->
+    <circle cx="48" cy="42" r="1.5" fill="#D97706"/>
+    <circle cx="56" cy="45" r="1.5" fill="#D97706"/>
+    <circle cx="57" cy="54" r="1.5" fill="#D97706"/>
+    <circle cx="50" cy="58" r="1.5" fill="#D97706"/>
+    <circle cx="43" cy="53" r="1.5" fill="#D97706"/>
+    <circle cx="44" cy="46" r="1.5" fill="#D97706"/>
+  </g>
+</svg>

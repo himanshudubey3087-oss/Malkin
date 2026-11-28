@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" fill="none" class="svg-cloud">
+  <defs>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#FCE7F3" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#E9D5FF" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="cloudSoft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="5" result="soft"/>
+      <feComposite in="SourceGraphic" in2="soft" operator="over"/>
+    </filter>
+  </defs>
+
+  <path d="M50 110 C30 110 15 95 20 75 C24 58 40 48 56 52 C65 30 92 18 116 26 C135 12 165 14 182 30 C198 22 225 28 234 46 C255 46 272 60 274 80 C276 98 262 110 240 110 Z" 
+        fill="url(#cloudGrad)" filter="url(#cloudSoft)"/>
+</svg>

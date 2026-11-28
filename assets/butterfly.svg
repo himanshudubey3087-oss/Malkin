@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none" class="svg-butterfly">
+  <defs>
+    <linearGradient id="bfWingGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F5" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#FFB6C1" stop-opacity="0.9"/>
+      <stop offset="85%" stop-color="#D8B4F8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="goldVein" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="50%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="bfGlow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <g class="butterfly-wings" filter="url(#bfGlow)">
+    <!-- Left Forewing -->
+    <path d="M60 50 C50 35 15 10 5 30 C-2 45 10 75 40 70 C52 68 58 56 60 50 Z" fill="url(#bfWingGrad1)"/>
+    <!-- Left Hindwing -->
+    <path d="M60 55 C52 58 25 60 22 80 C20 95 45 98 55 80 C58 75 59 62 60 55 Z" fill="url(#bfWingGrad1)" opacity="0.9"/>
+
+    <!-- Left Wing Veins -->
+    <path d="M60 50 C38 42 22 35 12 32" stroke="url(#goldVein)" stroke-width="1.2" opacity="0.7"/>
+    <path d="M60 50 C42 55 25 58 18 64" stroke="url(#goldVein)" stroke-width="1.2" opacity="0.7"/>
+    <path d="M60 55 C45 68 35 80 30 84" stroke="url(#goldVein)" stroke-width="1" opacity="0.6"/>
+
+    <!-- Right Forewing -->
+    <path d="M60 50 C70 35 105 10 115 30 C122 45 110 75 80 70 C68 68 62 56 60 50 Z" fill="url(#bfWingGrad1)"/>
+    <!-- Right Hindwing -->
+    <path d="M60 55 C68 58 95 60 98 80 C100 95 75 98 65 80 C62 75 61 62 60 55 Z" fill="url(#bfWingGrad1)" opacity="0.9"/>
+
+    <!-- Right Wing Veins -->
+    <path d="M60 50 C82 42 98 35 108 32" stroke="url(#goldVein)" stroke-width="1.2" opacity="0.7"/>
+    <path d="M60 50 C78 55 95 58 102 64" stroke="url(#goldVein)" stroke-width="1.2" opacity="0.7"/>
+    <path d="M60 55 C75 68 85 80 90 84" stroke="url(#goldVein)" stroke-width="1" opacity="0.6"/>
+
+    <!-- Body -->
+    <ellipse cx="60" cy="56" rx="2.5" ry="16" fill="#831843"/>
+    <circle cx="60" cy="38" r="3" fill="#9D174D"/>
+    
+    <!-- Antennae -->
+    <path d="M59 36 Q50 20 42 22" stroke="#BE185D" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <circle cx="42" cy="22" r="1.5" fill="#F472B6"/>
+    <path d="M61 36 Q70 20 78 22" stroke="#BE185D" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <circle cx="78" cy="22" r="1.5" fill="#F472B6"/>
+  </g>
+</svg>

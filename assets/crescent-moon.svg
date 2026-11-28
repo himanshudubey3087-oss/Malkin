@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" class="svg-moon">
+  <defs>
+    <radialGradient id="moonGlowGrad" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="50%" stop-color="#FFE4B5"/>
+      <stop offset="85%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </radialGradient>
+    <radialGradient id="moonShine" cx="30%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="moonAura" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Aura Glow -->
+  <circle cx="55" cy="60" r="45" fill="#FDE68A" opacity="0.25" filter="url(#moonAura)"/>
+  <circle cx="55" cy="60" r="35" fill="#F472B6" opacity="0.15" filter="url(#moonAura)"/>
+
+  <!-- Crescent Body -->
+  <path d="M72 18 C44 26 28 54 36 82 C44 110 74 118 92 104 C64 102 48 80 52 56 C56 36 70 24 72 18 Z" 
+        fill="url(#moonGlowGrad)" filter="url(#moonAura)"/>
+
+  <!-- Moon Highlight Curve -->
+  <path d="M70 20 C45 28 32 54 40 80 C47 104 72 112 88 102 C64 98 50 78 54 56 C58 37 68 25 70 20 Z" 
+        fill="url(#moonShine)"/>
+
+  <!-- Subtle craters -->
+  <circle cx="48" cy="52" r="3.5" fill="#EAB308" opacity="0.35"/>
+  <circle cx="45" cy="68" r="5" fill="#EAB308" opacity="0.3"/>
+  <circle cx="58" cy="85" r="4" fill="#EAB308" opacity="0.25"/>
+
+  <!-- Tiny Hanging Star Sparkle -->
+  <g transform="translate(85, 40) scale(0.6)">
+    <path d="M10 0 L12 7 L19 10 L12 13 L10 20 L8 13 L1 10 L8 7 Z" fill="#FFFBEB"/>
+  </g>
+</svg>
