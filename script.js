@@ -1,298 +1,230 @@
 /**
- * MALKIN — A LITTLE UNIVERSE OF SORRY 💗
- * A Premium, Magical, Cinematic Personal Apology Experience
- * Author & Engineering: Creative Director & Frontend Lead
+ * MALKIN — A WORLD MADE JUST FOR YOU | VERSION 3.0
+ * Lightweight Interactive Storytelling, Web Audio & Particle Engine
  */
 
 (function () {
   'use strict';
 
   // =========================================================================
-  // 1. STATE & CONSTANTS
+  // CONFIGURABLE SETTINGS (No fake sender name; cleanly configurable)
   // =========================================================================
-  const state = {
-    audioEnabled: false,
-    audioInitialized: false,
-    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    envelopeOpen: false,
-    noDodgeCount: 0,
-    currentCelebrationStep: 0,
-    ambientParticles: [],
-    burstParticles: [],
-    celebrationParticles: [],
-    celebrationActive: false
+  const CONFIG = {
+    senderClosing: 'With all the sincerity in my heart,',
+    senderSignature: 'Always yours'
   };
 
   // =========================================================================
-  // 2. DOM ELEMENTS
+  // STATE
   // =========================================================================
-  const elements = {
-    ambientCanvas: document.getElementById('ambientCanvas'),
-    sparkleBurstCanvas: document.getElementById('sparkleBurstCanvas'),
-    celebrationCanvas: document.getElementById('celebrationCanvas'),
+  const state = {
+    audioEnabled: false,
+    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    letterOpen: false,
+    letterTimers: [],
+    celebrationActive: false,
+    celebrationRaf: null,
+    ambientRaf: null,
+    wishCount: 0
+  };
+
+  // =========================================================================
+  // DOM REFERENCES
+  // =========================================================================
+  const dom = {
+    topNavBar: document.querySelector('.top-nav-bar'),
+    navLinks: document.querySelectorAll('.nav-link'),
+    railDots: document.querySelectorAll('.rail-dot'),
+    railFill: document.getElementById('journeyRailFill'),
+    scenes: document.querySelectorAll('.scene'),
 
     musicToggleBtn: document.getElementById('musicToggleBtn'),
-    musicIcon: document.getElementById('musicIcon'),
-    musicLabel: document.getElementById('musicLabel'),
-    soundWave: document.getElementById('soundWave'),
+    musicBtnLabel: document.getElementById('musicBtnLabel'),
+    equalizerBars: document.getElementById('equalizerBars'),
     motionToggleBtn: document.getElementById('motionToggleBtn'),
-    motionIcon: document.getElementById('motionIcon'),
 
-    // Entrance
-    entranceStep1: document.getElementById('entranceStep1'),
-    entranceStep2: document.getElementById('entranceStep2'),
-    entranceStep3: document.getElementById('entranceStep3'),
-    entranceActionArea: document.getElementById('entranceActionArea'),
-    enterWorldBtn: document.getElementById('enterWorldBtn'),
+    ambientCanvas: document.getElementById('ambientCanvas'),
+    celebrationCanvas: document.getElementById('celebrationCanvas'),
 
-    // Scenes
+    enterUniverseBtn: document.getElementById('enterUniverseBtn'),
     sceneGarden: document.getElementById('scene-garden'),
-    sceneApology: document.getElementById('scene-apology'),
-    flowerCards: document.querySelectorAll('.flower-card'),
+    floraSpecimens: document.querySelectorAll('.flora-specimen'),
+    gardenWhisper: document.getElementById('gardenWhisper'),
 
-    // Envelope
-    envelopeWrapper: document.getElementById('envelopeWrapper'),
-    toggleLetterBtn: document.getElementById('toggleLetterBtn'),
-    letterBtnText: document.getElementById('letterBtnText'),
-    waxSealContainer: document.getElementById('waxSealContainer'),
+    // Letter Section
+    sceneLetter: document.getElementById('scene-letter'),
+    envelopeShell: document.getElementById('envelopeShell'),
+    openLetterBtn: document.getElementById('openLetterBtn'),
+    unfoldedLetterWrapper: document.getElementById('unfoldedLetterWrapper'),
+    readAllNowBtn: document.getElementById('readAllNowBtn'),
+    foldLetterBtn: document.getElementById('foldLetterBtn'),
+    letterParas: document.querySelectorAll('.letter-para'),
+    signatureClosing: document.getElementById('signatureClosing'),
+    signatureName: document.getElementById('signatureName'),
 
-    // Night Sky
-    stargazingArea: document.getElementById('stargazingArea'),
-    constellationBox: document.getElementById('constellationBox'),
+    // Sky Section
+    sceneSky: document.getElementById('scene-sky'),
+    starfieldTwinkles: document.getElementById('starfieldTwinkles'),
+    shootingStarsStage: document.getElementById('shootingStarsStage'),
+    launchShootingStarBtn: document.getElementById('launchShootingStarBtn'),
+    skyWishNote: document.getElementById('skyWishNote'),
 
-    // Smile scene
-    smileBubbleBtns: document.querySelectorAll('.smile-bubble-btn'),
-    bubbleFeedback: document.getElementById('bubbleFeedback'),
+    // Happiness Section
+    pastelCharmCards: document.querySelectorAll('.pastel-charm-card'),
+    happinessFeedback: document.getElementById('happinessFeedback'),
 
-    // Finale
-    choiceContainer: document.getElementById('choiceContainer'),
-    yesBtn: document.getElementById('yesBtn'),
-    noBtn: document.getElementById('noBtn'),
-    dodgeCommentary: document.getElementById('dodgeCommentary'),
-
-    // Modals & Celebration
-    noChoiceModal: document.getElementById('noChoiceModal'),
-    closeNoModalBtn: document.getElementById('closeNoModalBtn'),
-    reconsiderBtn: document.getElementById('reconsiderBtn'),
-
-    celebrationOverlay: document.getElementById('celebrationOverlay'),
-    celebrationStream: document.getElementById('celebrationStream'),
-    nextCelebrationMsgBtn: document.getElementById('nextCelebrationMsgBtn'),
-    replayCelebrationBtn: document.getElementById('replayCelebrationBtn'),
-    closeCelebrationBtn: document.getElementById('closeCelebrationBtn'),
+    // Final Question & Outcomes
+    yesTalkBtn: document.getElementById('yesTalkBtn'),
+    notYetBtn: document.getElementById('notYetBtn'),
+    happyEndingOverlay: document.getElementById('happyEndingOverlay'),
+    replayHappyBtn: document.getElementById('replayHappyBtn'),
+    closeHappyBtn: document.getElementById('closeHappyBtn'),
+    notYetOverlay: document.getElementById('notYetOverlay'),
+    revisitLetterBtn: document.getElementById('revisitLetterBtn'),
+    closeNotYetBtn: document.getElementById('closeNotYetBtn'),
 
     reveals: document.querySelectorAll('[data-reveal]')
   };
 
   // =========================================================================
-  // 3. PROCEDURAL WEB AUDIO SYNTHESIZER (Gentle Lullaby & Acoustic Chimes)
-  // Zero external MP3 downloads required! 100% reliable, zero CORS/network failure.
+  // ORIGINAL INSTRUMENTAL WEB AUDIO ENGINE (Strictly Opt-In)
+  // Zero autoplay, zero copyrighted tracks, warm acoustic piano-harp tone
   // =========================================================================
-  class AudioEngine {
+  class AmbientMusicEngine {
     constructor() {
       this.ctx = null;
-      this.isPlayingMusic = false;
-      this.musicTimer = null;
-      this.stepIndex = 0;
+      this.masterGain = null;
+      this.timer = null;
+      this.step = 0;
 
-      // Soothing music-box melody progression in C Major / A Minor
-      // Pentatonic warmth, delicate bell harmonics
-      this.melody = [
-        { note: 'E5', dur: 0.6 },
-        { note: 'G5', dur: 0.6 },
-        { note: 'C6', dur: 1.2 },
-        { note: 'B5', dur: 0.6 },
-        { note: 'A5', dur: 0.6 },
-        { note: 'G5', dur: 1.2 },
-        { note: 'E5', dur: 0.6 },
-        { note: 'F5', dur: 0.6 },
-        { note: 'A5', dur: 1.2 },
-        { note: 'G5', dur: 0.6 },
-        { note: 'F5', dur: 0.6 },
-        { note: 'E5', dur: 1.4 },
+      // Original peaceful composition in D Major / B Minor
+      this.score = [
+        { n: 587.33, d: 1.0, b: 146.83 }, // D5 + D3
+        { n: 739.99, d: 0.9, b: null },   // F#5
+        { n: 880.00, d: 1.2, b: null },   // A5
+        { n: 1108.73, d: 1.4, b: null },  // C#6
+        { n: 987.77, d: 1.0, b: 123.47 }, // B5 + B2
+        { n: 880.00, d: 0.9, b: null },   // A5
+        { n: 739.99, d: 1.4, b: null },   // F#5
 
-        { note: 'D5', dur: 0.6 },
-        { note: 'E5', dur: 0.6 },
-        { note: 'F5', dur: 1.0 },
-        { note: 'G5', dur: 0.6 },
-        { note: 'A5', dur: 0.8 },
-        { note: 'B5', dur: 0.8 },
-        { note: 'C6', dur: 2.2 }
+        { n: 659.25, d: 1.0, b: 196.00 }, // E5 + G3
+        { n: 739.99, d: 0.9, b: null },   // F#5
+        { n: 880.00, d: 1.2, b: null },   // A5
+        { n: 783.99, d: 1.0, b: null },   // G5
+        { n: 739.99, d: 0.9, b: 220.00 }, // F#5 + A3
+        { n: 659.25, d: 1.1, b: null },   // E5
+        { n: 587.33, d: 2.0, b: 146.83 }  // D5 + D3
       ];
-
-      // Note frequency dictionary
-      this.freqs = {
-        'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
-        'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46, 'G5': 783.99, 'A5': 880.00, 'B5': 987.77,
-        'C6': 1046.50, 'D6': 1174.66, 'E6': 1318.51, 'F6': 1396.91, 'G6': 1567.98, 'A6': 1760.00, 'B6': 1975.53,
-        'C7': 2093.00
-      };
     }
 
-    init() {
-      if (this.ctx) return;
+    ensureContext() {
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        return true;
+      }
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) {
-        this.ctx = new AudioCtx();
-      }
+      if (!AudioCtx) return false;
+
+      this.ctx = new AudioCtx();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.setValueAtTime(0.85, this.ctx.currentTime);
+      this.masterGain.connect(this.ctx.destination);
+      return true;
     }
 
-    playTone(freq, duration = 0.8, type = 'sine', volume = 0.15) {
-      if (!this.ctx) return;
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume();
-      }
+    playVoice(freq, duration, volume = 0.08, wave = 'sine') {
+      if (!state.audioEnabled || !this.ctx || !this.masterGain) return;
 
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-
-      // Gentle lowpass filter for warm acoustic bell tone
       const filter = this.ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(2400, now);
+      const env = this.ctx.createGain();
 
-      osc.type = type;
+      osc.type = wave;
       osc.frequency.setValueAtTime(freq, now);
 
-      // Music-box bell envelope: crisp soft ping, exponential decay
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1900, now);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(volume, now + 0.04);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.ctx.destination);
+      filter.connect(env);
+      env.connect(this.masterGain);
 
       osc.start(now);
-      osc.stop(now + duration);
+      osc.stop(now + duration + 0.05);
     }
 
-    playSparkleChime() {
-      if (!this.ctx) return;
-      const notes = ['G5', 'B5', 'D6', 'G6'];
-      notes.forEach((n, i) => {
-        setTimeout(() => {
-          this.playTone(this.freqs[n], 0.7, 'sine', 0.12);
-        }, i * 75);
-      });
+    start() {
+      if (!this.ensureContext()) return;
+      this.stopTimer();
+      this.step = 0;
+      this.scheduleNext();
     }
 
-    playEnvelopeOpenSound() {
-      if (!this.ctx) return;
-      const notes = ['C5', 'E5', 'G5', 'C6'];
-      notes.forEach((n, i) => {
-        setTimeout(() => {
-          this.playTone(this.freqs[n], 0.9, 'triangle', 0.15);
-        }, i * 90);
-      });
-    }
+    scheduleNext() {
+      if (!state.audioEnabled) return;
 
-    playGentleBlossomChime() {
-      if (!this.ctx) return;
-      const notes = ['E5', 'A5', 'C6'];
-      notes.forEach((n, i) => {
-        setTimeout(() => {
-          this.playTone(this.freqs[n], 0.8, 'sine', 0.1);
-        }, i * 80);
-      });
-    }
-
-    playSuccessFanfare() {
-      if (!this.ctx) return;
-      const fanfare = [
-        { note: 'C5', time: 0 },
-        { note: 'E5', time: 100 },
-        { note: 'G5', time: 200 },
-        { note: 'C6', time: 300 },
-        { note: 'E6', time: 420 },
-        { note: 'G6', time: 550 },
-        { note: 'C7', time: 700 }
-      ];
-      fanfare.forEach(item => {
-        setTimeout(() => {
-          this.playTone(this.freqs[item.note], 1.6, 'sine', 0.2);
-        }, item.time);
-      });
-    }
-
-    startMusicLoop() {
-      if (!this.ctx) this.init();
-      if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume();
+      const note = this.score[this.step];
+      this.playVoice(note.n, note.d * 1.9, 0.075, 'sine');
+      if (note.b) {
+        this.playVoice(note.b, note.d * 2.6, 0.045, 'triangle');
       }
 
-      this.isPlayingMusic = true;
-      this.stepIndex = 0;
-      this.playNextMusicNote();
+      this.step = (this.step + 1) % this.score.length;
+      this.timer = setTimeout(() => this.scheduleNext(), note.d * 880);
     }
 
-    playNextMusicNote() {
-      if (!this.isPlayingMusic || !this.ctx) return;
-
-      const item = this.melody[this.stepIndex];
-      const freq = this.freqs[item.note] || 523.25;
-
-      // Play soft primary music box note
-      this.playTone(freq, item.dur * 1.5, 'sine', 0.09);
-
-      // Play subtle lower bass note on first beat
-      if (this.stepIndex % 3 === 0) {
-        const bassFreq = freq / 2;
-        this.playTone(bassFreq, item.dur * 1.8, 'triangle', 0.05);
+    stopTimer() {
+      if (this.timer) {
+        clearTimeout(this.timer);
+        this.timer = null;
       }
-
-      this.stepIndex = (this.stepIndex + 1) % this.melody.length;
-
-      const delay = item.dur * 900;
-      this.musicTimer = setTimeout(() => {
-        this.playNextMusicNote();
-      }, delay);
     }
 
-    stopMusicLoop() {
-      this.isPlayingMusic = false;
-      if (this.musicTimer) {
-        clearTimeout(this.musicTimer);
-        this.musicTimer = null;
-      }
+    stop() {
+      this.stopTimer();
+    }
+
+    // Subtle opt-in UI chimes (only sound if visitor explicitly enabled music)
+    playSubtleChime(freqs = [587.33, 880, 1174.66]) {
+      if (!state.audioEnabled || !this.ctx) return;
+      freqs.forEach((f, idx) => {
+        setTimeout(() => {
+          this.playVoice(f, 0.9, 0.06, 'sine');
+        }, idx * 85);
+      });
     }
   }
 
-  const audio = new AudioEngine();
+  const musicEngine = new AmbientMusicEngine();
 
   // =========================================================================
-  // 4. CANVAS PARTICLE SYSTEM
-  // Rose petals, stardust sparkles, floating glowing bokeh orbs
+  // LIGHTWEIGHT AMBIENT CANVAS (Petals & Champagne Dust)
   // =========================================================================
-  class ParticleWorld {
+  class LightweightParticles {
     constructor() {
-      this.ambientCanvas = elements.ambientCanvas;
-      this.burstCanvas = elements.sparkleBurstCanvas;
-      this.celebrationCanvas = elements.celebrationCanvas;
-
-      this.ambientCtx = this.ambientCanvas.getContext('2d');
-      this.burstCtx = this.burstCanvas.getContext('2d');
-      this.celebrationCtx = this.celebrationCanvas.getContext('2d');
+      this.ambCanvas = dom.ambientCanvas;
+      this.celCanvas = dom.celebrationCanvas;
+      this.ambCtx = this.ambCanvas?.getContext('2d');
+      this.celCtx = this.celCanvas?.getContext('2d');
 
       this.width = window.innerWidth;
       this.height = window.innerHeight;
-      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-      this.ambientList = [];
-      this.burstList = [];
-      this.celebrationList = [];
+      this.ambientItems = [];
+      this.celebrationItems = [];
 
-      this.initCanvases();
-      this.populateAmbient();
-      this.bindEvents();
-      this.loop = this.loop.bind(this);
-      requestAnimationFrame(this.loop);
-    }
-
-    initCanvases() {
       this.resize();
-      window.addEventListener('resize', () => this.resize(), { passive: true });
+      this.populateAmbient();
+      this.bindLifecycle();
+      this.renderAmbient();
     }
 
     resize() {
@@ -300,651 +232,530 @@
       this.height = window.innerHeight;
 
       [
-        { cvs: this.ambientCanvas, ctx: this.ambientCtx },
-        { cvs: this.burstCanvas, ctx: this.burstCtx },
-        { cvs: this.celebrationCanvas, ctx: this.celebrationCtx }
-      ].forEach(({ cvs, ctx }) => {
-        cvs.width = this.width * this.dpr;
-        cvs.height = this.height * this.dpr;
-        cvs.style.width = `${this.width}px`;
-        cvs.style.height = `${this.height}px`;
-        ctx.resetTransform?.();
-        ctx.scale(this.dpr, this.dpr);
+        { c: this.ambCanvas, ctx: this.ambCtx },
+        { c: this.celCanvas, ctx: this.celCtx }
+      ].forEach(({ c, ctx }) => {
+        if (!c || !ctx) return;
+        c.width = this.width * this.dpr;
+        c.height = this.height * this.dpr;
+        c.style.width = `${this.width}px`;
+        c.style.height = `${this.height}px`;
+        ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       });
     }
 
     populateAmbient() {
-      this.ambientList = [];
-      const petalCount = state.reducedMotion ? 12 : 36;
-      const starCount = state.reducedMotion ? 25 : 65;
+      this.ambientItems = [];
+      const isMobile = this.width < 768;
+      const petalCount = state.reducedMotion ? 6 : (isMobile ? 10 : 18);
+      const moteCount = state.reducedMotion ? 8 : (isMobile ? 14 : 24);
 
-      // Rose Petals
       for (let i = 0; i < petalCount; i++) {
-        this.ambientList.push({
-          type: 'petal',
+        this.ambientItems.push({
+          kind: 'petal',
           x: Math.random() * this.width,
           y: Math.random() * this.height,
-          size: Math.random() * 9 + 8,
-          speedY: Math.random() * 0.8 + 0.5,
-          speedX: Math.random() * 0.4 - 0.2,
-          swaySpeed: Math.random() * 0.02 + 0.01,
-          swayAngle: Math.random() * Math.PI * 2,
-          rotation: Math.random() * 360,
-          rotationSpeed: (Math.random() - 0.5) * 1.2,
-          opacity: Math.random() * 0.45 + 0.4,
-          color: Math.random() > 0.4 ? 'rgba(255, 182, 193, ' : 'rgba(254, 205, 211, '
+          size: Math.random() * 6 + 6,
+          vy: Math.random() * 0.55 + 0.35,
+          swayAmp: Math.random() * 0.55 + 0.25,
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 0.7,
+          alpha: Math.random() * 0.35 + 0.25
         });
       }
 
-      // Twinkling Stardust
-      for (let i = 0; i < starCount; i++) {
-        this.ambientList.push({
-          type: 'star',
+      for (let i = 0; i < moteCount; i++) {
+        this.ambientItems.push({
+          kind: 'mote',
           x: Math.random() * this.width,
           y: Math.random() * this.height,
-          radius: Math.random() * 2 + 0.8,
-          alpha: Math.random() * 0.7 + 0.3,
-          pulseSpeed: Math.random() * 0.025 + 0.01,
-          pulseVal: Math.random() * Math.PI * 2,
-          color: Math.random() > 0.5 ? '#FFFBEB' : '#FDE68A'
+          r: Math.random() * 1.8 + 0.8,
+          vy: -(Math.random() * 0.25 + 0.08),
+          phase: Math.random() * Math.PI * 2
         });
       }
     }
 
-    bindEvents() {
-      // Gentle cursor trailing stardust
-      let lastMoveTime = 0;
-      window.addEventListener('mousemove', (e) => {
-        const now = Date.now();
-        if (now - lastMoveTime > 45 && !state.reducedMotion) {
-          this.createCursorTrail(e.clientX, e.clientY);
-          lastMoveTime = now;
-        }
+    bindLifecycle() {
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          this.resize();
+          this.populateAmbient();
+        }, 180);
       }, { passive: true });
 
-      // Interactive Click Sparkles anywhere on screen
-      window.addEventListener('click', (e) => {
-        // Exclude interactive buttons from blocking bursts
-        this.createBurst(e.clientX, e.clientY, 14);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelAnimationFrame(state.ambientRaf);
+          cancelAnimationFrame(state.celebrationRaf);
+        } else {
+          this.renderAmbient();
+          if (state.celebrationActive) this.renderCelebration();
+        }
       });
     }
 
-    createCursorTrail(x, y) {
-      for (let i = 0; i < 2; i++) {
-        this.burstList.push({
-          x: x + (Math.random() - 0.5) * 14,
-          y: y + (Math.random() - 0.5) * 14,
-          vx: (Math.random() - 0.5) * 0.8,
-          vy: Math.random() * 0.8 + 0.2,
-          size: Math.random() * 4 + 2,
-          life: 1.0,
-          decay: 0.03,
-          color: Math.random() > 0.5 ? '#F472B6' : '#FDE68A'
-        });
-      }
-    }
+    renderAmbient = () => {
+      if (!this.ambCtx || document.hidden) return;
+      this.ambCtx.clearRect(0, 0, this.width, this.height);
 
-    createBurst(x, y, count = 16) {
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 / count) * i + Math.random() * 0.4;
-        const speed = Math.random() * 3.5 + 1.5;
-        this.burstList.push({
-          x: x,
-          y: y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          size: Math.random() * 5 + 3,
-          life: 1.0,
-          decay: Math.random() * 0.025 + 0.018,
-          isHeart: Math.random() > 0.7,
-          color: ['#F43F5E', '#FDA4AF', '#FDE68A', '#E9D5FF'][Math.floor(Math.random() * 4)]
-        });
+      for (let i = 0; i < this.ambientItems.length; i++) {
+        const item = this.ambientItems[i];
+        if (item.kind === 'petal') {
+          if (!state.reducedMotion) {
+            item.phase += 0.015;
+            item.x += Math.sin(item.phase) * item.swayAmp;
+            item.y += item.vy;
+            item.rot += item.rotSpeed;
+          }
+          if (item.y > this.height + 20) {
+            item.y = -20;
+            item.x = Math.random() * this.width;
+          }
+          this.ambCtx.save();
+          this.ambCtx.translate(item.x, item.y);
+          this.ambCtx.rotate((item.rot * Math.PI) / 180);
+          this.ambCtx.fillStyle = `rgba(242, 165, 186, ${item.alpha})`;
+          this.ambCtx.beginPath();
+          this.ambCtx.ellipse(0, 0, item.size, item.size * 0.58, 0, 0, Math.PI * 2);
+          this.ambCtx.fill();
+          this.ambCtx.restore();
+        } else {
+          if (!state.reducedMotion) {
+            item.phase += 0.025;
+            item.y += item.vy;
+          }
+          if (item.y < -10) {
+            item.y = this.height + 10;
+            item.x = Math.random() * this.width;
+          }
+          const alpha = 0.25 + 0.35 * Math.sin(item.phase);
+          this.ambCtx.fillStyle = `rgba(234, 214, 168, ${Math.max(0.08, alpha)})`;
+          this.ambCtx.beginPath();
+          this.ambCtx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
+          this.ambCtx.fill();
+        }
       }
-    }
+
+      if (!state.reducedMotion) {
+        state.ambientRaf = requestAnimationFrame(this.renderAmbient);
+      }
+    };
 
     startCelebration() {
       state.celebrationActive = true;
-      this.celebrationList = [];
-
-      // Shower of 140 rich confetti ribbons & floating hearts
-      const count = state.reducedMotion ? 40 : 160;
-      const palette = ['#FF6B8B', '#FFD1DC', '#FDE68A', '#D4AF37', '#A855F7', '#FFF1F2', '#FB7185'];
+      this.celebrationItems = [];
+      const count = state.reducedMotion ? 36 : 95;
+      const colors = ['#D65A7B', '#F7D4E0', '#C8A253', '#EAD6A8', '#D8C7F2', '#FFFDF7'];
 
       for (let i = 0; i < count; i++) {
-        this.celebrationList.push({
+        this.celebrationItems.push({
           x: Math.random() * this.width,
-          y: Math.random() * -this.height * 0.8,
-          vx: (Math.random() - 0.5) * 2.5,
-          vy: Math.random() * 2.8 + 2.0,
-          width: Math.random() * 12 + 6,
-          height: Math.random() * 7 + 4,
-          angle: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 6,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          isHeart: Math.random() > 0.65,
-          osc: Math.random() * 10
+          y: Math.random() * -this.height * 0.7,
+          vx: (Math.random() - 0.5) * 1.6,
+          vy: Math.random() * 2.2 + 1.5,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 6 + 4,
+          rot: Math.random() * 360,
+          rotV: (Math.random() - 0.5) * 4,
+          phase: Math.random() * Math.PI * 2,
+          color: colors[i % colors.length],
+          type: i % 3 === 0 ? 'heart' : (i % 3 === 1 ? 'petal' : 'confetti')
         });
       }
+
+      cancelAnimationFrame(state.celebrationRaf);
+      this.renderCelebration();
     }
 
-    loop() {
-      // 1. Render Ambient Layer (Floating Petals & Stars)
-      this.ambientCtx.clearRect(0, 0, this.width, this.height);
-
-      for (let i = 0; i < this.ambientList.length; i++) {
-        const p = this.ambientList[i];
-
-        if (p.type === 'petal') {
-          p.swayAngle += p.swaySpeed;
-          p.x += Math.sin(p.swayAngle) * 0.7 + p.speedX;
-          p.y += p.speedY;
-          p.rotation += p.rotationSpeed;
-
-          // Screen wrap
-          if (p.y > this.height + 20) {
-            p.y = -20;
-            p.x = Math.random() * this.width;
-          }
-          if (p.x > this.width + 20) p.x = -20;
-          if (p.x < -20) p.x = this.width + 20;
-
-          // Draw Soft Petal
-          this.ambientCtx.save();
-          this.ambientCtx.translate(p.x, p.y);
-          this.ambientCtx.rotate((p.rotation * Math.PI) / 180);
-          this.ambientCtx.fillStyle = `${p.color}${p.opacity})`;
-          this.ambientCtx.beginPath();
-          this.ambientCtx.moveTo(0, 0);
-          this.ambientCtx.quadraticCurveTo(p.size * 0.8, -p.size * 0.5, p.size, 0);
-          this.ambientCtx.quadraticCurveTo(p.size * 0.8, p.size * 0.7, 0, p.size);
-          this.ambientCtx.quadraticCurveTo(-p.size * 0.8, p.size * 0.7, -p.size, 0);
-          this.ambientCtx.quadraticCurveTo(-p.size * 0.8, -p.size * 0.5, 0, 0);
-          this.ambientCtx.fill();
-          this.ambientCtx.restore();
-
-        } else if (p.type === 'star') {
-          p.pulseVal += p.pulseSpeed;
-          const currentAlpha = p.alpha * (0.6 + 0.4 * Math.sin(p.pulseVal));
-
-          this.ambientCtx.fillStyle = p.color;
-          this.ambientCtx.globalAlpha = Math.max(0.1, currentAlpha);
-          this.ambientCtx.beginPath();
-          this.ambientCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          this.ambientCtx.fill();
-          this.ambientCtx.globalAlpha = 1.0;
-        }
+    stopCelebration() {
+      state.celebrationActive = false;
+      cancelAnimationFrame(state.celebrationRaf);
+      if (this.celCtx) {
+        this.celCtx.clearRect(0, 0, this.width, this.height);
       }
+    }
 
-      // 2. Render Interactive Sparkle Bursts
-      this.burstCtx.clearRect(0, 0, this.width, this.height);
-      for (let i = this.burstList.length - 1; i >= 0; i--) {
-        const b = this.burstList[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.life -= b.decay;
+    renderCelebration = () => {
+      if (!state.celebrationActive || !this.celCtx || document.hidden) return;
+      this.celCtx.clearRect(0, 0, this.width, this.height);
 
-        if (b.life <= 0) {
-          this.burstList.splice(i, 1);
-          continue;
+      for (let i = 0; i < this.celebrationItems.length; i++) {
+        const p = this.celebrationItems[i];
+        p.phase += 0.04;
+        p.x += p.vx + Math.sin(p.phase) * 0.6;
+        p.y += p.vy;
+        p.rot += p.rotV;
+
+        if (p.y > this.height + 24) {
+          p.y = -24;
+          p.x = Math.random() * this.width;
         }
 
-        this.burstCtx.save();
-        this.burstCtx.globalAlpha = b.life;
-        this.burstCtx.fillStyle = b.color;
-        this.burstCtx.translate(b.x, b.y);
+        this.celCtx.save();
+        this.celCtx.translate(p.x, p.y);
+        this.celCtx.rotate((p.rot * Math.PI) / 180);
+        this.celCtx.fillStyle = p.color;
 
-        if (b.isHeart) {
-          // Draw mini heart
-          const s = b.size * 0.7;
-          this.burstCtx.beginPath();
-          this.burstCtx.moveTo(0, s * 0.3);
-          this.burstCtx.bezierCurveTo(-s, -s * 0.8, -s * 1.5, s * 0.5, 0, s * 1.4);
-          this.burstCtx.bezierCurveTo(s * 1.5, s * 0.5, s, -s * 0.8, 0, s * 0.3);
-          this.burstCtx.fill();
+        if (p.type === 'heart') {
+          const s = p.w * 0.55;
+          this.celCtx.beginPath();
+          this.celCtx.moveTo(0, s * 0.35);
+          this.celCtx.bezierCurveTo(-s, -s * 0.7, -s * 1.4, s * 0.4, 0, s * 1.3);
+          this.celCtx.bezierCurveTo(s * 1.4, s * 0.4, s, -s * 0.7, 0, s * 0.35);
+          this.celCtx.fill();
+        } else if (p.type === 'petal') {
+          this.celCtx.beginPath();
+          this.celCtx.ellipse(0, 0, p.w * 0.8, p.h * 0.6, 0, 0, Math.PI * 2);
+          this.celCtx.fill();
         } else {
-          // Draw star sparkle
-          this.burstCtx.beginPath();
-          this.burstCtx.arc(0, 0, b.size * 0.6, 0, Math.PI * 2);
-          this.burstCtx.fill();
+          this.celCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         }
-        this.burstCtx.restore();
+
+        this.celCtx.restore();
       }
 
-      // 3. Render Celebration Confetti (When Active)
-      if (state.celebrationActive) {
-        this.celebrationCtx.clearRect(0, 0, this.width, this.height);
-
-        for (let i = 0; i < this.celebrationList.length; i++) {
-          const c = this.celebrationList[i];
-          c.osc += 0.05;
-          c.x += c.vx + Math.sin(c.osc) * 0.8;
-          c.y += c.vy;
-          c.angle += c.rotSpeed;
-
-          // Wrap celebration particles smoothly
-          if (c.y > this.height + 30) {
-            c.y = -30;
-            c.x = Math.random() * this.width;
-          }
-
-          this.celebrationCtx.save();
-          this.celebrationCtx.translate(c.x, c.y);
-          this.celebrationCtx.rotate((c.angle * Math.PI) / 180);
-          this.celebrationCtx.fillStyle = c.color;
-
-          if (c.isHeart) {
-            const h = c.width * 0.5;
-            this.celebrationCtx.beginPath();
-            this.celebrationCtx.moveTo(0, h * 0.3);
-            this.celebrationCtx.bezierCurveTo(-h, -h * 0.8, -h * 1.5, h * 0.5, 0, h * 1.4);
-            this.celebrationCtx.bezierCurveTo(h * 1.5, h * 0.5, h, -h * 0.8, 0, h * 0.3);
-            this.celebrationCtx.fill();
-          } else {
-            this.celebrationCtx.fillRect(-c.width / 2, -c.height / 2, c.width, c.height);
-          }
-
-          this.celebrationCtx.restore();
-        }
-      }
-
-      requestAnimationFrame(this.loop);
-    }
+      state.celebrationRaf = requestAnimationFrame(this.renderCelebration);
+    };
   }
 
-  // =========================================================================
-  // 5. OPENING CINEMATIC SEQUENCE (Section 1)
-  // =========================================================================
-  function initEntranceSequence() {
-    // Stage 1: Step 1 ("Hey Malkin... 💗") is shown immediately
-    // Stage 2: After 2 seconds, reveal Step 2 ("Someone made a little something for you...")
-    setTimeout(() => {
-      if (elements.entranceStep2) {
-        elements.entranceStep2.classList.remove('hidden');
-      }
-    }, 1800);
-
-    // Stage 3: After 3.8 seconds, reveal Step 3 ("Just for you. 🌷")
-    setTimeout(() => {
-      if (elements.entranceStep3) {
-        elements.entranceStep3.classList.remove('hidden');
-      }
-    }, 3600);
-
-    // Stage 4: After 5.2 seconds, reveal "Enter This Little World" button and scroll prompt
-    setTimeout(() => {
-      if (elements.entranceActionArea) {
-        elements.entranceActionArea.classList.remove('hidden');
-      }
-    }, 5000);
-
-    // Enter Button Click
-    elements.enterWorldBtn?.addEventListener('click', () => {
-      audio.playSparkleChime();
-      // If user hasn't toggled audio yet, start gentle background melody!
-      if (!state.audioEnabled) {
-        toggleMusic(true);
-      }
-      elements.sceneGarden?.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
+  let particles = null;
 
   // =========================================================================
-  // 6. AUDIO CONTROLS & MOTION TOGGLE
+  // NAVIGATION, CONTROLS & PROGRESS RAIL
   // =========================================================================
-  function toggleMusic(forceState) {
-    const newState = typeof forceState === 'boolean' ? forceState : !state.audioEnabled;
-    state.audioEnabled = newState;
+  function initControlsAndProgress() {
+    // Configurable signature values
+    if (dom.signatureClosing) dom.signatureClosing.textContent = CONFIG.senderClosing;
+    if (dom.signatureName) dom.signatureName.textContent = CONFIG.senderSignature;
 
-    if (newState) {
-      audio.startMusicLoop();
-      if (elements.musicLabel) elements.musicLabel.textContent = 'Soft Music: Playing';
-      if (elements.soundWave) elements.soundWave.classList.add('playing');
-    } else {
-      audio.stopMusicLoop();
-      if (elements.musicLabel) elements.musicLabel.textContent = 'Soft Music: Off';
-      if (elements.soundWave) elements.soundWave.classList.remove('playing');
-    }
-  }
+    // Music Toggle (Strictly opt-in only)
+    dom.musicToggleBtn?.addEventListener('click', () => {
+      state.audioEnabled = !state.audioEnabled;
+      dom.musicToggleBtn.setAttribute('aria-pressed', String(state.audioEnabled));
 
-  function initControls() {
-    elements.musicToggleBtn?.addEventListener('click', () => {
-      audio.init();
-      toggleMusic();
+      if (state.audioEnabled) {
+        musicEngine.start();
+        if (dom.musicBtnLabel) dom.musicBtnLabel.textContent = 'Music: On';
+        dom.equalizerBars?.classList.add('playing');
+      } else {
+        musicEngine.stop();
+        if (dom.musicBtnLabel) dom.musicBtnLabel.textContent = 'Music: Off';
+        dom.equalizerBars?.classList.remove('playing');
+      }
     });
 
-    elements.motionToggleBtn?.addEventListener('click', () => {
+    // Motion Preference Toggle
+    dom.motionToggleBtn?.addEventListener('click', () => {
       state.reducedMotion = !state.reducedMotion;
       document.body.classList.toggle('reduce-motion', state.reducedMotion);
-      if (elements.motionIcon) {
-        elements.motionIcon.textContent = state.reducedMotion ? '🌱' : '🌸';
-      }
-      // Re-populate ambient particles to reflect reduced motion
+      dom.motionToggleBtn.setAttribute('aria-pressed', String(state.reducedMotion));
+
       particles?.populateAmbient();
+      if (!state.reducedMotion) {
+        particles?.renderAmbient();
+      }
     });
+
+    // Enter Universe CTA (Smooth scroll without triggering music unexpectedly)
+    dom.enterUniverseBtn?.addEventListener('click', () => {
+      musicEngine.playSubtleChime([587.33, 739.99, 880]);
+      dom.sceneGarden?.scrollIntoView({ behavior: state.reducedMotion ? 'auto' : 'smooth' });
+    });
+
+    // Right Journey Rail click navigation
+    dom.railDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const selector = dot.getAttribute('data-target');
+        const targetEl = selector ? document.querySelector(selector) : null;
+        targetEl?.scrollIntoView({ behavior: state.reducedMotion ? 'auto' : 'smooth' });
+      });
+    });
+
+    // Top bar scroll polish & progress sync
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        dom.topNavBar?.classList.add('scrolled');
+      } else {
+        dom.topNavBar?.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Chapter active tracking
+    if ('IntersectionObserver' in window) {
+      const sceneObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute('data-scene-index'));
+            dom.navLinks.forEach((lnk, i) => lnk.classList.toggle('active', i === idx));
+            dom.railDots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+            if (dom.railFill && dom.scenes.length > 1) {
+              const pct = (idx / (dom.scenes.length - 1)) * 100;
+              dom.railFill.style.height = `${pct}%`;
+            }
+          }
+        });
+      }, { threshold: 0.42 });
+
+      dom.scenes.forEach(sc => sceneObserver.observe(sc));
+    }
   }
 
   // =========================================================================
-  // 7. INTERACTIVE FLOWER GARDEN (Section 2)
+  // SCENE 2 — FLOWER UNIVERSE INTERACTIONS
   // =========================================================================
   function initGarden() {
-    const whispers = [
-      'A blossoming petal for your sweet smile 🌸',
-      'May all your days be filled with gentle peace ✨',
-      'Sending you calm thoughts and gentle warmth 🌷'
-    ];
-
-    elements.flowerCards.forEach((card, index) => {
-      card.addEventListener('click', (e) => {
-        audio.playGentleBlossomChime();
-        particles.createBurst(e.clientX, e.clientY, 18);
-
-        // Card wiggle animation
-        card.style.transform = 'scale(1.15) rotate(4deg)';
-        setTimeout(() => {
-          card.style.transform = '';
-        }, 400);
-
-        // Show cute toast whisper
-        showWhisperToast(whispers[index % whispers.length], e.clientX, e.clientY);
+    dom.floraSpecimens.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const msg = btn.getAttribute('data-whisper');
+        if (dom.gardenWhisper && msg) {
+          dom.gardenWhisper.textContent = msg;
+        }
+        musicEngine.playSubtleChime([739.99, 880, 1174.66]);
       });
     });
   }
 
-  function showWhisperToast(msg, x, y) {
-    const toast = document.createElement('div');
-    toast.className = 'whisper-floating-toast';
-    toast.textContent = msg;
-    toast.style.cssText = `
-      position: fixed;
-      left: ${Math.min(Math.max(x, 150), window.innerWidth - 180)}px;
-      top: ${Math.max(y - 50, 40)}px;
-      transform: translate(-50%, 0);
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid #FDA4AF;
-      color: #881337;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(244, 63, 94, 0.2);
-      pointer-events: none;
-      z-index: 250;
-      transition: all 0.6s var(--ease-spring);
-    `;
-    document.body.appendChild(toast);
-
-    requestAnimationFrame(() => {
-      toast.style.transform = 'translate(-50%, -24px) scale(1.05)';
-    });
-
-    setTimeout(() => {
-      toast.style.opacity = '0';
-      toast.style.transform = 'translate(-50%, -40px) scale(0.9)';
-      setTimeout(() => toast.remove(), 600);
-    }, 2200);
-  }
-
   // =========================================================================
-  // 8. 3D ENVELOPE INTERACTION (Section 4)
+  // PART 4 — ENVELOPE OPENING & LETTER REVEAL
   // =========================================================================
-  function initEnvelope() {
-    function toggleEnvelope() {
-      state.envelopeOpen = !state.envelopeOpen;
+  function initLetterExperience() {
+    function clearLetterTimers() {
+      state.letterTimers.forEach(t => clearTimeout(t));
+      state.letterTimers = [];
+    }
 
-      if (state.envelopeOpen) {
-        audio.playEnvelopeOpenSound();
-        elements.envelopeWrapper?.classList.add('open');
-        if (elements.letterBtnText) elements.letterBtnText.textContent = 'Fold Back Envelope';
-
-        // Burst golden wax sparkles
-        const rect = elements.waxSealContainer?.getBoundingClientRect();
-        if (rect) {
-          particles.createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
-        }
-      } else {
-        audio.playSparkleChime();
-        elements.envelopeWrapper?.classList.remove('open');
-        if (elements.letterBtnText) elements.letterBtnText.textContent = 'Open The Letter';
+    function showAllParagraphsImmediately() {
+      clearLetterTimers();
+      dom.letterParas.forEach(p => p.classList.add('visible'));
+      if (dom.readAllNowBtn) {
+        dom.readAllNowBtn.classList.add('hidden');
       }
     }
 
-    elements.envelopeWrapper?.addEventListener('click', (e) => {
-      // Don't toggle if selecting text inside letter
-      if (window.getSelection() && window.getSelection().toString().length > 0) return;
-      toggleEnvelope();
+    function openLetter() {
+      if (state.letterOpen) return;
+      state.letterOpen = true;
+      musicEngine.playSubtleChime([587.33, 739.99, 880, 1174.66]);
+
+      dom.envelopeShell?.classList.add('opening');
+
+      const delay = state.reducedMotion ? 50 : 580;
+      setTimeout(() => {
+        dom.envelopeShell?.classList.add('hidden');
+        dom.unfoldedLetterWrapper?.classList.remove('hidden');
+
+        if (dom.readAllNowBtn) {
+          dom.readAllNowBtn.classList.remove('hidden');
+        }
+
+        // Gentle staggered text reveal
+        clearLetterTimers();
+        if (state.reducedMotion) {
+          showAllParagraphsImmediately();
+        } else {
+          dom.letterParas.forEach((para, idx) => {
+            const t = setTimeout(() => {
+              para.classList.add('visible');
+              if (idx === dom.letterParas.length - 1 && dom.readAllNowBtn) {
+                dom.readAllNowBtn.classList.add('hidden');
+              }
+            }, idx * 420);
+            state.letterTimers.push(t);
+          });
+        }
+      }, delay);
+    }
+
+    function foldLetter() {
+      clearLetterTimers();
+      state.letterOpen = false;
+      dom.letterParas.forEach(p => p.classList.remove('visible'));
+      dom.unfoldedLetterWrapper?.classList.add('hidden');
+      dom.envelopeShell?.classList.remove('hidden', 'opening');
+    }
+
+    dom.envelopeShell?.addEventListener('click', openLetter);
+    dom.openLetterBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLetter();
     });
 
-    // Keyboard accessibility (Space / Enter)
-    elements.envelopeWrapper?.addEventListener('keydown', (e) => {
+    dom.envelopeShell?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleEnvelope();
+        openLetter();
       }
     });
 
-    elements.toggleLetterBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleEnvelope();
-    });
+    dom.readAllNowBtn?.addEventListener('click', showAllParagraphsImmediately);
+    dom.foldLetterBtn?.addEventListener('click', foldLetter);
   }
 
   // =========================================================================
-  // 9. NIGHT SKY STARGAZING INTERACTIVE (Section 5)
+  // PART 5 — SKY FULL OF DREAMS (Twinkles & Shooting Stars)
   // =========================================================================
   function initNightSky() {
-    elements.stargazingArea?.addEventListener('click', (e) => {
-      const rect = elements.stargazingArea.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+    // Populate crisp CSS twinkling star dots
+    if (dom.starfieldTwinkles) {
+      const starCount = state.reducedMotion ? 18 : 42;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < starCount; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'twinkle-dot';
+        const size = (Math.random() * 2 + 1).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(Math.random() * 98).toFixed(1)}%`;
+        dot.style.top = `${(Math.random() * 95).toFixed(1)}%`;
+        dot.style.setProperty('--dur', `${(Math.random() * 2.5 + 1.8).toFixed(1)}s`);
+        dot.style.animationDelay = `${(Math.random() * 2.5).toFixed(1)}s`;
+        frag.appendChild(dot);
+      }
+      dom.starfieldTwinkles.appendChild(frag);
+    }
 
-      audio.playTone(880 + Math.random() * 440, 0.7, 'sine', 0.1);
+    const skyWishes = [
+      'A quiet shooting star carries a wish for your happiness.',
+      'May your night skies always glow with peace.',
+      'Every bright star feels a little warmer thinking of you.'
+    ];
 
-      // Create a persistent glowing star
-      const star = document.createElement('div');
-      star.className = 'custom-star';
-      star.style.left = `${x}px`;
-      star.style.top = `${y}px`;
-      star.innerHTML = ['★', '✦', '✧', '✨'][Math.floor(Math.random() * 4)];
-      elements.constellationBox?.appendChild(star);
+    function launchShootingStar(manual = false) {
+      if (!dom.shootingStarsStage) return;
+      const streak = document.createElement('div');
+      streak.className = 'shooting-star-streak';
+      streak.style.left = `${Math.random() * 55 + 5}%`;
+      streak.style.top = `${Math.random() * 40 + 6}%`;
+      dom.shootingStarsStage.appendChild(streak);
 
-      // Sparkle burst at click point
-      particles.createBurst(e.clientX, e.clientY, 10);
+      setTimeout(() => streak.remove(), 1400);
+
+      if (manual) {
+        musicEngine.playSubtleChime([880, 1174.66, 1479.98]);
+        if (dom.skyWishNote) {
+          dom.skyWishNote.textContent = skyWishes[state.wishCount % skyWishes.length];
+          state.wishCount++;
+        }
+      }
+    }
+
+    dom.launchShootingStarBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      launchShootingStar(true);
     });
+
+    dom.sceneSky?.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      launchShootingStar(true);
+    });
+
+    // Subtle ambient shooting star periodically when not reduced motion
+    if (!state.reducedMotion) {
+      setInterval(() => {
+        if (!document.hidden) launchShootingStar(false);
+      }, 6500);
+    }
   }
 
   // =========================================================================
-  // 10. THE LITTLE SMILE MOMENT (Section 6)
+  // PART 6 — A LITTLE HAPPINESS BREAK
   // =========================================================================
-  function initSmileMoments() {
-    elements.smileBubbleBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const cheerText = btn.getAttribute('data-cheer');
-        audio.playSparkleChime();
-        particles.createBurst(e.clientX, e.clientY, 18);
-
-        if (elements.bubbleFeedback) {
-          elements.bubbleFeedback.textContent = cheerText;
-          elements.bubbleFeedback.style.transform = 'scale(1.08)';
-          setTimeout(() => {
-            elements.bubbleFeedback.style.transform = 'scale(1)';
-          }, 300);
+  function initHappinessBreak() {
+    dom.pastelCharmCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const note = card.getAttribute('data-note');
+        if (dom.happinessFeedback && note) {
+          dom.happinessFeedback.textContent = note;
         }
+        musicEngine.playSubtleChime([659.25, 880, 1046.5]);
       });
     });
   }
 
   // =========================================================================
-  // 11. THE GRAND FINALE: YES & NO BUTTON BEHAVIOUR (Section 7, 8, 9)
+  // PART 7 & 8 — THE FINAL QUESTION & RESPECTFUL OUTCOMES
   // =========================================================================
   function initFinale() {
-    const dodgeComments = [
-      'Wait, catch me first! 🙈',
-      'Are you really sure? 🥺',
-      'Pwease think again? 🌸',
-      'Look how much effort went into this! 🥺',
-      'Aww, your smile is too precious to say no! 💖',
-      'Okay fine, catch me if you can! 🏃‍♀️'
-    ];
+    dom.yesTalkBtn?.addEventListener('click', () => {
+      musicEngine.playSubtleChime([587.33, 739.99, 880, 1174.66, 1479.98]);
+      dom.happyEndingOverlay?.classList.remove('hidden');
+      particles?.startCelebration();
+    });
 
-    // Playful NO button dodge logic
-    function dodgeNoButton() {
-      state.noDodgeCount++;
-      audio.playTone(392 + (state.noDodgeCount * 30), 0.3, 'triangle', 0.08);
+    dom.replayHappyBtn?.addEventListener('click', () => {
+      musicEngine.playSubtleChime([587.33, 880, 1174.66]);
+      particles?.startCelebration();
+    });
 
-      // Choose comment
-      const commentIndex = Math.min(state.noDodgeCount - 1, dodgeComments.length - 1);
-      if (elements.dodgeCommentary) {
-        elements.dodgeCommentary.textContent = dodgeComments[commentIndex];
-      }
+    dom.closeHappyBtn?.addEventListener('click', () => {
+      dom.happyEndingOverlay?.classList.add('hidden');
+      particles?.stopCelebration();
+    });
 
-      // Generate playful translation coordinates
-      const maxOffset = 110;
-      const randomX = (Math.random() - 0.5) * maxOffset * 2;
-      const randomY = (Math.random() - 0.5) * 80;
+    // Dignified, frictionless NOT YET option
+    dom.notYetBtn?.addEventListener('click', () => {
+      dom.notYetOverlay?.classList.remove('hidden');
+    });
 
-      if (elements.noBtn) {
-        elements.noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(0.92)`;
-      }
+    dom.revisitLetterBtn?.addEventListener('click', () => {
+      dom.notYetOverlay?.classList.add('hidden');
+      dom.sceneLetter?.scrollIntoView({ behavior: state.reducedMotion ? 'auto' : 'smooth' });
+    });
 
-      // Re-center gently after short delay if mouse leaves
-      setTimeout(() => {
-        if (state.noDodgeCount > 6) {
-          elements.noBtn.style.transform = 'translate(0, 0) scale(1)';
+    dom.closeNotYetBtn?.addEventListener('click', () => {
+      dom.notYetOverlay?.classList.add('hidden');
+    });
+
+    // Keyboard Escape closes active overlay
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (dom.happyEndingOverlay && !dom.happyEndingOverlay.classList.contains('hidden')) {
+          dom.happyEndingOverlay.classList.add('hidden');
+          particles?.stopCelebration();
         }
-      }, 3500);
-    }
-
-    // Hover dodging on desktop
-    elements.noBtn?.addEventListener('mouseenter', () => {
-      if (state.noDodgeCount < 5) {
-        dodgeNoButton();
+        if (dom.notYetOverlay && !dom.notYetOverlay.classList.contains('hidden')) {
+          dom.notYetOverlay.classList.add('hidden');
+        }
       }
     });
-
-    // Touch dodging on mobile
-    elements.noBtn?.addEventListener('touchstart', (e) => {
-      if (state.noDodgeCount < 3) {
-        e.preventDefault();
-        dodgeNoButton();
-      }
-    });
-
-    // If user actually clicks NO or uses keyboard Enter: Show respectful dialog
-    elements.noBtn?.addEventListener('click', () => {
-      elements.noChoiceModal?.classList.remove('hidden');
-    });
-
-    elements.closeNoModalBtn?.addEventListener('click', () => {
-      elements.noChoiceModal?.classList.add('hidden');
-    });
-
-    elements.reconsiderBtn?.addEventListener('click', () => {
-      elements.noChoiceModal?.classList.add('hidden');
-      triggerYesCelebration();
-    });
-
-    // YES BUTTON: Trigger the Grand Celebration!
-    elements.yesBtn?.addEventListener('click', () => {
-      triggerYesCelebration();
-    });
-
-    // Celebration Messages Sequence Handler
-    elements.nextCelebrationMsgBtn?.addEventListener('click', () => {
-      audio.playSparkleChime();
-      advanceCelebrationMessage();
-    });
-
-    elements.replayCelebrationBtn?.addEventListener('click', () => {
-      audio.playSuccessFanfare();
-      particles.startCelebration();
-      state.currentCelebrationStep = 0;
-      showCelebrationStep(0);
-      elements.nextCelebrationMsgBtn?.classList.remove('hidden');
-      elements.replayCelebrationBtn?.classList.add('hidden');
-    });
-
-    elements.closeCelebrationBtn?.addEventListener('click', () => {
-      elements.celebrationOverlay?.classList.add('hidden');
-      state.celebrationActive = false;
-    });
-  }
-
-  function triggerYesCelebration() {
-    audio.playSuccessFanfare();
-    particles.startCelebration();
-
-    state.currentCelebrationStep = 0;
-    showCelebrationStep(0);
-
-    elements.celebrationOverlay?.classList.remove('hidden');
-
-    if (elements.nextCelebrationMsgBtn) elements.nextCelebrationMsgBtn.classList.remove('hidden');
-    if (elements.replayCelebrationBtn) elements.replayCelebrationBtn.classList.add('hidden');
-  }
-
-  function showCelebrationStep(index) {
-    const steps = elements.celebrationStream?.querySelectorAll('.stream-msg');
-    if (!steps) return;
-
-    steps.forEach((step, idx) => {
-      step.classList.toggle('active', idx === index);
-    });
-
-    // If reached last message
-    if (index === steps.length - 1) {
-      elements.nextCelebrationMsgBtn?.classList.add('hidden');
-      elements.replayCelebrationBtn?.classList.remove('hidden');
-    }
-  }
-
-  function advanceCelebrationMessage() {
-    const steps = elements.celebrationStream?.querySelectorAll('.stream-msg');
-    if (!steps) return;
-
-    state.currentCelebrationStep++;
-    if (state.currentCelebrationStep < steps.length) {
-      showCelebrationStep(state.currentCelebrationStep);
-    }
   }
 
   // =========================================================================
-  // 12. SCROLL REVEAL (IntersectionObserver)
+  // SCROLL REVEAL OBSERVER
   // =========================================================================
   function initScrollReveals() {
     if (!('IntersectionObserver' in window)) {
-      elements.reveals.forEach(el => el.classList.add('revealed'));
+      dom.reveals.forEach(el => el.classList.add('is-revealed'));
       return;
     }
 
-    const observer = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, {
-      threshold: 0.15
-    });
+    }, { threshold: 0.14 });
 
-    elements.reveals.forEach(el => observer.observe(el));
+    dom.reveals.forEach(el => revealObserver.observe(el));
   }
 
   // =========================================================================
-  // 13. INITIALIZATION ON DOM READY
+  // BOOTSTRAP
   // =========================================================================
-  let particles = null;
-
   document.addEventListener('DOMContentLoaded', () => {
-    particles = new ParticleWorld();
-    initControls();
-    initEntranceSequence();
+    particles = new LightweightParticles();
+    initControlsAndProgress();
     initGarden();
-    initEnvelope();
+    initLetterExperience();
     initNightSky();
-    initSmileMoments();
+    initHappinessBreak();
     initFinale();
     initScrollReveals();
   });
-
 })();

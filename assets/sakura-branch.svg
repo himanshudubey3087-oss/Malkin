@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none" class="svg-sakura-branch">
+  <defs>
+    <linearGradient id="branchBark" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#5C3A3E"/>
+      <stop offset="60%" stop-color="#7D5258"/>
+      <stop offset="100%" stop-color="#9A6C72"/>
+    </linearGradient>
+    <radialGradient id="blossomPetal" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF9FB"/>
+      <stop offset="55%" stop-color="#FFD6E2"/>
+      <stop offset="100%" stop-color="#F79CB5"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Main Sweeping Branch -->
+  <path d="M-10 35 Q85 60 155 45 T295 85 Q325 94 348 84" stroke="url(#branchBark)" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M75 50 Q110 22 145 18" stroke="url(#branchBark)" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M180 54 Q215 88 245 110" stroke="url(#branchBark)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M240 68 Q270 42 300 40" stroke="url(#branchBark)" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Blossom Clusters -->
+  <g transform="translate(88, 34) scale(0.7)">
+    <circle cx="0" cy="-14" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="0" cy="0" r="5" fill="#E11D48" opacity="0.65"/>
+  </g>
+
+  <g transform="translate(148, 22) scale(0.82)">
+    <circle cx="0" cy="-14" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="0" cy="0" r="5" fill="#E11D48" opacity="0.65"/>
+  </g>
+
+  <g transform="translate(195, 58) scale(0.95)">
+    <circle cx="0" cy="-14" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="0" cy="0" r="5" fill="#E11D48" opacity="0.7"/>
+  </g>
+
+  <g transform="translate(245, 108) scale(0.75)">
+    <circle cx="0" cy="-14" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="0" cy="0" r="5" fill="#D4AF37" opacity="0.8"/>
+  </g>
+
+  <g transform="translate(298, 42) scale(0.68)">
+    <circle cx="0" cy="-14" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-8" cy="11" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="-13" cy="-4" r="10" fill="url(#blossomPetal)"/>
+    <circle cx="0" cy="0" r="5" fill="#E11D48" opacity="0.65"/>
+  </g>
+
+  <!-- Loose Falling Petals -->
+  <ellipse cx="135" cy="115" rx="6" ry="3.5" transform="rotate(-25 135 115)" fill="#FFD6E2" opacity="0.9"/>
+  <ellipse cx="220" cy="155" rx="5" ry="3" transform="rotate(35 220 155)" fill="#F79CB5" opacity="0.8"/>
+  <ellipse cx="315" cy="128" rx="6" ry="3.5" transform="rotate(-15 315 128)" fill="#FFF0F4" opacity="0.85"/>
+</svg>

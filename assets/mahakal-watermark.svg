@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" class="svg-mahakal-watermark">
+  <defs>
+    <linearGradient id="sacredGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C6D3F" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#B89456" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#6E5228" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle Sacred Halo Ring -->
+  <circle cx="120" cy="116" r="88" stroke="url(#sacredGold)" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/>
+  <circle cx="120" cy="116" r="78" stroke="url(#sacredGold)" stroke-width="0.6" opacity="0.35"/>
+
+  <!-- Crescent Moon (Chandra) -->
+  <path d="M138 42 C116 48 106 68 114 86 C122 104 144 108 156 96 C138 98 124 86 126 70 C128 56 135 47 138 42 Z"
+        stroke="url(#sacredGold)" stroke-width="1.8" fill="url(#sacredGold)" fill-opacity="0.18"/>
+
+  <!-- Graceful Trishul Spire -->
+  <path d="M120 50 L120 182" stroke="url(#sacredGold)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Outer Prongs -->
+  <path d="M96 76 C94 94 104 104 120 104 C136 104 146 94 144 76" stroke="url(#sacredGold)" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M96 76 C93 66 98 58 102 56" stroke="url(#sacredGold)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M144 76 C147 66 142 58 138 56" stroke="url(#sacredGold)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <!-- Center Tip -->
+  <path d="M120 44 L115 58 L120 54 L125 58 Z" fill="url(#sacredGold)"/>
+
+  <!-- Three Sacred Tripundra Lines -->
+  <path d="M104 118 Q120 122 136 118" stroke="url(#sacredGold)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M101 125 Q120 130 139 125" stroke="url(#sacredGold)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M104 132 Q120 136 136 132" stroke="url(#sacredGold)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="120" cy="125" r="2.2" fill="url(#sacredGold)"/>
+
+  <!-- Lotus Base Petals -->
+  <path d="M120 182 C108 172 95 174 88 184 C100 188 112 186 120 182 Z" stroke="url(#sacredGold)" stroke-width="1.2" fill="url(#sacredGold)" fill-opacity="0.12"/>
+  <path d="M120 182 C132 172 145 174 152 184 C140 188 128 186 120 182 Z" stroke="url(#sacredGold)" stroke-width="1.2" fill="url(#sacredGold)" fill-opacity="0.12"/>
+  <path d="M120 184 C113 176 115 166 120 162 C125 166 127 176 120 184 Z" stroke="url(#sacredGold)" stroke-width="1.2" fill="url(#sacredGold)" fill-opacity="0.15"/>
+</svg>

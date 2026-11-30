@@ -3,498 +3,561 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Malkin — A Little Universe of Sorry 💗</title>
-  <meta name="description" content="A magical, cinematic, heartfelt personal apology experience dedicated to Malkin.">
-  <meta name="theme-color" content="#FFD1DC">
+  <title>MALKIN — A WORLD MADE JUST FOR YOU</title>
+  <meta name="description" content="Malkin — A World Made Just For You. A personal, cinematic romantic journey.">
+  <meta name="theme-color" content="#F9E4EB">
 
-  <!-- Google Fonts -->
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 56C32 56 8 40 8 22C8 13.5 14.5 8 22 8C26.8 8 30.5 10.6 32 14.2C33.5 10.6 37.2 8 42 8C49.5 8 56 13.5 56 22C56 40 32 56 32 56Z' fill='%23D65A7B'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Luxury Editorial Serif, Personal Script & Clean Readable Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="universe-body">
-  <!-- Canvases for multi-layered cinematic effects -->
+  <!-- Lightweight Ambient Particle Canvas (Petals & Golden Dust) -->
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
-  <canvas id="sparkleBurstCanvas" aria-hidden="true"></canvas>
+  <!-- Celebration Overlay Canvas (Activated only on Happy Ending) -->
   <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
 
-  <!-- Persistent Floating Navigation / Music Control Pill -->
-  <header class="floating-controls" role="banner">
-    <div class="brand-pill">
-      <span class="sparkle-icon">✨</span>
-      <span class="brand-text">For Malkin</span>
-    </div>
+  <!-- Minimalist Floating Header & Navigation -->
+  <header class="top-nav-bar" role="banner">
+    <a href="#scene-welcome" class="brand-signature" aria-label="Return to top">
+      <span class="brand-monogram">M</span>
+      <span class="brand-label">Malkin</span>
+    </a>
 
-    <div class="audio-controls-group">
-      <button id="musicToggleBtn" class="glass-pill-btn music-btn" aria-label="Toggle soft background music" title="Toggle background music">
-        <span class="music-icon" id="musicIcon">🎵</span>
-        <span class="music-label" id="musicLabel">Soft Music: Off</span>
-        <div class="sound-wave" id="soundWave" aria-hidden="true">
-          <span class="bar bar-1"></span>
-          <span class="bar bar-2"></span>
-          <span class="bar bar-3"></span>
-          <span class="bar bar-4"></span>
-        </div>
+    <nav class="chapter-quick-nav" aria-label="Story Chapters">
+      <a href="#scene-welcome" class="nav-link active" data-chapter="0">Welcome</a>
+      <a href="#scene-garden" class="nav-link" data-chapter="1">Garden</a>
+      <a href="#scene-words" class="nav-link" data-chapter="2">Heart</a>
+      <a href="#scene-letter" class="nav-link" data-chapter="3">Letter</a>
+      <a href="#scene-sky" class="nav-link" data-chapter="4">Stars</a>
+      <a href="#scene-happiness" class="nav-link" data-chapter="5">Smile</a>
+      <a href="#scene-question" class="nav-link" data-chapter="6">Question</a>
+    </nav>
+
+    <div class="utility-controls">
+      <button id="musicToggleBtn" type="button" class="pill-control music-control" aria-label="Toggle instrumental background music" aria-pressed="false">
+        <svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span id="musicBtnLabel" class="music-btn-text">Music: Off</span>
+        <span class="equalizer-bars" id="equalizerBars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
       </button>
 
-      <button id="motionToggleBtn" class="glass-pill-btn icon-only-btn" aria-label="Toggle reduced animations" title="Toggle gentle animations">
-        <span class="motion-icon" id="motionIcon">🌸</span>
+      <button id="motionToggleBtn" type="button" class="pill-control icon-control" aria-label="Toggle gentle reduced motion" aria-pressed="false" title="Toggle animation intensity">
+        <svg class="control-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"></path>
+        </svg>
       </button>
     </div>
   </header>
 
-  <main id="mainContainer" class="main-universe-container">
-    
-    <!-- ==============================================
-         SECTION 1: THE MAGICAL ENTRANCE
-         ============================================== -->
-    <section id="scene-entrance" class="scene full-scene entrance-scene" aria-label="Opening Scene">
-      <div class="scene-sky-decorations" aria-hidden="true">
-        <div class="ambient-moon">
-          <img src="assets/crescent-moon.svg" alt="" class="floating-crescent-moon">
-        </div>
-        <div class="floating-cloud cloud-1">
-          <img src="assets/cloud.svg" alt="">
-        </div>
-        <div class="floating-cloud cloud-2">
-          <img src="assets/cloud.svg" alt="">
-        </div>
-        <div class="floating-cloud cloud-3">
-          <img src="assets/cloud.svg" alt="">
-        </div>
-      </div>
+  <!-- Subtle Right-Side Constellation Journey Progress Indicator -->
+  <aside class="journey-rail" aria-label="Journey progress indicator">
+    <div class="rail-track">
+      <div class="rail-fill" id="journeyRailFill"></div>
+    </div>
+    <ul class="rail-nodes">
+      <li><button type="button" class="rail-dot active" data-target="#scene-welcome" aria-label="Chapter 1: Welcome" title="Welcome"></button></li>
+      <li><button type="button" class="rail-dot" data-target="#scene-garden" aria-label="Chapter 2: The Flower Universe" title="Flower Universe"></button></li>
+      <li><button type="button" class="rail-dot" data-target="#scene-words" aria-label="Chapter 3: Words From My Heart" title="Words From Heart"></button></li>
+      <li><button type="button" class="rail-dot" data-target="#scene-letter" aria-label="Chapter 4: A Letter From My Heart" title="Special Letter"></button></li>
+      <li><button type="button" class="rail-dot" data-target="#scene-sky" aria-label="Chapter 5: Sky Full of Dreams" title="Starlit Sky"></button></li>
+      <li><button type="button" class="rail-dot" data-target="#scene-happiness" aria-label="Chapter 6: Happiness Break" title="A Little Smile"></button></li>
+      <li><button type="button" class="rail-dot" data-target="#scene-question" aria-label="Chapter 7: One Last Question" title="Final Question"></button></li>
+    </ul>
+  </aside>
 
-      <div class="entrance-content-wrapper">
-        <div class="entrance-halo" aria-hidden="true"></div>
+  <main id="mainUniverse" class="universe-main">
 
-        <div class="entrance-dialogue-box">
-          <div class="type-step step-1" id="entranceStep1">
-            <span class="handwritten-accent">Whispering softly...</span>
-            <h1 class="hero-greeting">Hey Malkin... <span class="pulsing-heart">💗</span></h1>
-          </div>
-
-          <div class="type-step step-2 hidden" id="entranceStep2">
-            <p class="hero-subtext">Someone made a little something for you...</p>
-          </div>
-
-          <div class="type-step step-3 hidden" id="entranceStep3">
-            <p class="hero-tender">Just for you. <span class="tulip-icon">🌷</span></p>
-          </div>
+    <!-- =====================================================
+         SCENE 1 — MAGICAL WELCOME
+         ===================================================== -->
+    <section id="scene-welcome" class="scene scene-welcome" data-scene-index="0" aria-label="Magical Welcome">
+      <div class="welcome-atmosphere" aria-hidden="true">
+        <div class="cinematic-light-bloom bloom-top"></div>
+        <div class="cinematic-light-bloom bloom-center"></div>
+        <div class="welcome-butterfly bf-a">
+          <img src="assets/butterfly.svg" alt="">
         </div>
-
-        <div class="entrance-action-area hidden" id="entranceActionArea">
-          <button id="enterWorldBtn" class="primary-magic-btn enter-btn" aria-label="Enter the magical universe">
-            <span class="btn-glow"></span>
-            <span class="btn-text">Step Into This Little World</span>
-            <span class="btn-sparkle">✨</span>
-          </button>
-          <div class="scroll-whisper">
-            <span>or scroll gently to explore</span>
-            <div class="scroll-arrow-indicator">↓</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ==============================================
-         SECTION 2: THE MAGICAL FLOWER GARDEN 🌸
-         ============================================== -->
-    <section id="scene-garden" class="scene garden-scene" aria-label="The Magical Flower Garden">
-      <div class="garden-ambient-layer" aria-hidden="true">
-        <div class="garden-mist"></div>
-        <div class="butterfly-container butterfly-left">
-          <img src="assets/butterfly.svg" alt="" class="flutter-butterfly">
-        </div>
-        <div class="butterfly-container butterfly-right">
-          <img src="assets/butterfly.svg" alt="" class="flutter-butterfly slow-flutter">
+        <div class="welcome-butterfly bf-b">
+          <img src="assets/butterfly.svg" alt="">
         </div>
       </div>
 
-      <div class="content-wrapper garden-content">
-        <div class="section-badge">
-          <span class="badge-dot">🌸</span>
-          <span class="badge-text">The Flower Sanctuary</span>
-        </div>
+      <div class="scene-inner welcome-inner">
+        <p class="eyebrow-tag reveal-stagger" style="--delay: 0.1s">Chapter I &middot; The Beginning</p>
+        <h1 class="welcome-name-title reveal-stagger" style="--delay: 0.35s">MALKIN</h1>
+        <p class="welcome-subtitle reveal-stagger" style="--delay: 0.6s">&ldquo;A World Made Just For You&rdquo;</p>
+        <div class="gold-hairline reveal-stagger" style="--delay: 0.8s" aria-hidden="true"></div>
+        <p class="welcome-supporting reveal-stagger" style="--delay: 1s">
+          Some people enter our lives unexpectedly and slowly become a part of our favourite thoughts.
+        </p>
 
-        <div class="garden-message-card glass-panel" data-reveal>
-          <h2 class="script-heading">Some things are difficult to say...</h2>
-          <div class="flourish-divider">
-            <span class="flourish-line"></span>
-            <span class="flourish-flower">✿</span>
-            <span class="flourish-line"></span>
-          </div>
-          <p class="garden-submessage">But sometimes, a little effort can say a lot.</p>
-        </div>
-
-        <!-- Interactive Garden Flowers Display -->
-        <div class="blooming-garden-grid">
-          <div class="flower-card" data-flower="1" title="Click to water with kindness">
-            <div class="flower-svg-wrapper">
-              <img src="assets/rose.svg" alt="Blooming Rose" class="rose-flower-img bloom-anim">
-            </div>
-            <span class="flower-tag">Gentle Rose</span>
-          </div>
-
-          <div class="flower-card center-hero-flower" data-flower="2" title="Click to share warmth">
-            <div class="flower-svg-wrapper">
-              <img src="assets/cherry-blossom.svg" alt="Cherry Blossom" class="blossom-flower-img blossom-anim">
-            </div>
-            <span class="flower-tag">Sakura Bloom</span>
-          </div>
-
-          <div class="flower-card" data-flower="3" title="Click to send peace">
-            <div class="flower-svg-wrapper">
-              <img src="assets/rose.svg" alt="Pink Rose" class="rose-flower-img bloom-anim delay-rose">
-            </div>
-            <span class="flower-tag">Blush Petal</span>
-          </div>
-        </div>
-
-        <p class="garden-interact-tip">✨ Tap on the flowers to send tiny ripples of peace ✨</p>
-      </div>
-    </section>
-
-
-    <!-- ==============================================
-         SECTION 3: THE HEARTFELT APOLOGY 💌
-         ============================================== -->
-    <section id="scene-apology" class="scene apology-scene" aria-label="The Heartfelt Apology">
-      <div class="apology-backdrop-glow" aria-hidden="true"></div>
-
-      <div class="content-wrapper apology-content">
-        <div class="section-badge">
-          <span class="badge-dot">💌</span>
-          <span class="badge-text">Straight From The Heart</span>
-        </div>
-
-        <div class="apology-container glass-panel" data-reveal>
-          <div class="apology-salutation">
-            <h2 class="dear-title">Dear Malkin,</h2>
-          </div>
-
-          <div class="apology-paragraphs" id="apologyParagraphs">
-            <p class="apology-line" data-line="1">Sometimes, things don't go exactly the way we want.</p>
-            <p class="apology-line" data-line="2">Sometimes, misunderstandings happen.</p>
-            <p class="apology-line" data-line="3">Sometimes, our words or actions may unintentionally hurt someone.</p>
-            <p class="apology-line" data-line="4">And sometimes, we don't even realise how much a moment can matter.</p>
-            
-            <div class="apology-highlight-box">
-              <p class="apology-lead">Whatever happened, I genuinely want to say...</p>
-              <div class="apology-sorry-wrapper">
-                <span class="big-sorry-text">I'm Sorry.</span>
-                <span class="sorry-heart">❤️</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="apology-footer-note">
-            <span>No excuses. Just honest, genuine feelings.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ==============================================
-         SECTION 4: THE MAGICAL ENVELOPE ✉️
-         ============================================== -->
-    <section id="scene-envelope" class="scene envelope-scene" aria-label="The Magical Letter">
-      <div class="content-wrapper envelope-content">
-        <div class="section-badge">
-          <span class="badge-dot">✉️</span>
-          <span class="badge-text">A Handwritten Note</span>
-        </div>
-
-        <h2 class="section-title">A Special Letter For You</h2>
-        <p class="section-sub">Tap the golden seal to unfold what's inside</p>
-
-        <!-- 3D Interactive Envelope Experience -->
-        <div class="envelope-outer-stage">
-          <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Click to open or close the envelope">
-            
-            <!-- Envelope Body -->
-            <div class="envelope-box">
-              <!-- Back Fold -->
-              <div class="envelope-back"></div>
-
-              <!-- Sliding Letter Inside -->
-              <div class="letter-sheet" id="letterSheet">
-                <div class="letter-paper-content">
-                  <div class="letter-stamp-decor" aria-hidden="true">🌷</div>
-                  <h3 class="letter-heading">Hey Malkin,</h3>
-                  
-                  <p class="letter-body">I may not always find the perfect words, but I wanted to make something special to tell you that I'm genuinely sorry.</p>
-                  
-                  <p class="letter-body">I don't know whether a small website can make you smile, but I hope it brings a little happiness to your day.</p>
-                  
-                  <p class="letter-body">You deserve kindness, happiness and beautiful moments.</p>
-                  
-                  <p class="letter-body">No pressure, no expectations. I just wanted to make you smile.</p>
-                  
-                  <div class="letter-signature-block">
-                    <p class="letter-closing">With a little effort and lots of good wishes,</p>
-                    <p class="letter-signer">Someone who wanted to make your day a little brighter. <span class="pink-heart">💗</span></p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Left & Right Flaps -->
-              <div class="envelope-left-fold"></div>
-              <div class="envelope-right-fold"></div>
-              <div class="envelope-bottom-fold"></div>
-
-              <!-- Top Opening Flap -->
-              <div class="envelope-top-flap" id="envelopeFlap"></div>
-
-              <!-- Wax Seal Button -->
-              <div class="wax-seal-container" id="waxSealContainer">
-                <img src="assets/wax-seal.svg" alt="Golden Wax Seal" class="wax-seal-img" id="waxSealImg">
-                <span class="seal-tap-hint">Tap to open</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Envelope Actions -->
-        <div class="envelope-actions">
-          <button id="toggleLetterBtn" class="glass-pill-btn letter-toggle-btn">
-            <span class="envelope-status-icon">✉️</span>
-            <span id="letterBtnText">Open The Letter</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ==============================================
-         SECTION 5: A SKY FULL OF LITTLE WONDERS 🌙
-         ============================================== -->
-    <section id="scene-nightsky" class="scene nightsky-scene" aria-label="A Sky Full of Little Wonders">
-      <div class="nightsky-nebula-bg" aria-hidden="true"></div>
-      <div class="nightsky-moon-display" aria-hidden="true">
-        <img src="assets/crescent-moon.svg" alt="" class="luminous-moon">
-      </div>
-
-      <div class="content-wrapper nightsky-content">
-        <div class="section-badge night-badge">
-          <span class="badge-dot">🌙</span>
-          <span class="badge-text">Under The Starlit Sky</span>
-        </div>
-
-        <div class="starlit-dialogue-panel glass-panel dark-glass" data-reveal>
-          <div class="shooting-star-decor" aria-hidden="true"></div>
-          
-          <h2 class="sky-main-quote">
-            "Even the smallest moments can become beautiful when we choose kindness."
-          </h2>
-
-          <div class="starlight-sparkle-divider">
-            <span>✦</span>
-            <span>★</span>
-            <span>✦</span>
-          </div>
-
-          <p class="sky-second-quote">
-            Sending you a sky full of smiles, flowers and happiness. <span class="gold-sparkle">✨</span>
-          </p>
-        </div>
-
-        <!-- Interactive Constellation Canvas / Playground -->
-        <div class="stargazing-card" id="stargazingArea" role="button" tabindex="0" aria-label="Click anywhere on the sky to make a star wish">
-          <div class="stargazing-hint">
-            <span>✨ Tap anywhere in this starry window to create your own glowing stars ✨</span>
-          </div>
-          <div class="stars-constellation-box" id="constellationBox"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ==============================================
-         SECTION 6: THE LITTLE SMILE MOMENT 🦋
-         ============================================== -->
-    <section id="scene-smile" class="scene smile-scene" aria-label="The Little Smile Moment">
-      <div class="content-wrapper smile-content">
-        <div class="section-badge smile-badge">
-          <span class="badge-dot">🦋</span>
-          <span class="badge-text">Time For A Smile</span>
-        </div>
-
-        <div class="smile-card glass-panel" data-reveal>
-          <div class="playful-icon-row" aria-hidden="true">
-            <span class="bouncing-emoji emoji-1">🙈</span>
-            <span class="bouncing-emoji emoji-2">🌷</span>
-            <span class="bouncing-emoji emoji-3">✨</span>
-            <span class="bouncing-emoji emoji-4">🦋</span>
-            <span class="bouncing-emoji emoji-5">💖</span>
-          </div>
-
-          <h2 class="playful-lead">Okay, enough serious emotions for a moment! <span class="peek-emoji">🙈</span></h2>
-          
-          <div class="flourish-divider">
-            <span class="flourish-line"></span>
-            <span class="flourish-flower">✿</span>
-            <span class="flourish-line"></span>
-          </div>
-
-          <p class="playful-sub">Here's a little reminder...</p>
-
-          <p class="playful-declaration">
-            You deserve to smile, laugh and enjoy all the little beautiful things in life! <span class="pink-tulip">🌷</span>
-          </p>
-
-          <!-- Interactive Smile Bubble Pops -->
-          <div class="smile-bubbles-grid" id="smileBubblesGrid">
-            <button class="smile-bubble-btn" data-cheer="You bring good energy! 🌸">
-              <span>🌸 Sweet Energy</span>
-            </button>
-            <button class="smile-bubble-btn" data-cheer="Your smile is precious! ✨">
-              <span>✨ Bright Smiles</span>
-            </button>
-            <button class="smile-bubble-btn" data-cheer="Peace, joy & kindness always 🌷">
-              <span>🌷 Pure Peace</span>
-            </button>
-            <button class="smile-bubble-btn" data-cheer="Laughter heals everything! 😂">
-              <span>😂 Happy Giggles</span>
-            </button>
-          </div>
-          <p class="bubble-feedback" id="bubbleFeedback" aria-live="polite">Tap a button above for a sprinkle of happiness!</p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ==============================================
-         SECTION 7: THE GRAND FINALE — ONE LAST QUESTION 💗
-         ============================================== -->
-    <section id="scene-question" class="scene question-scene" aria-label="One Last Question">
-      <div class="question-backdrop-rays" aria-hidden="true"></div>
-
-      <div class="content-wrapper question-content">
-        <div class="glowing-heart-stage" aria-hidden="true">
-          <div class="giant-glow-heart">
-            <svg viewBox="0 0 100 100" class="heart-pulse-svg">
-              <path d="M50 88 C25 68 5 48 5 28 C5 14 16 5 30 5 C38 5 46 9 50 16 C54 9 62 5 70 5 C84 5 95 14 95 28 C95 48 75 68 50 88 Z" fill="url(#finaleHeartGrad)"/>
-              <defs>
-                <radialGradient id="finaleHeartGrad" cx="50%" cy="40%" r="60%">
-                  <stop offset="0%" stop-color="#FFE4E6"/>
-                  <stop offset="30%" stop-color="#FDA4AF"/>
-                  <stop offset="70%" stop-color="#FB7185"/>
-                  <stop offset="100%" stop-color="#E11D48"/>
-                </radialGradient>
-              </defs>
+        <div class="welcome-cta-wrap reveal-stagger" style="--delay: 1.25s">
+          <button id="enterUniverseBtn" type="button" class="luxury-btn primary-rose-btn">
+            <span>Enter Your Little Universe</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
             </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         SCENE 2 — THE FLOWER UNIVERSE
+         ===================================================== -->
+    <section id="scene-garden" class="scene scene-garden" data-scene-index="1" aria-label="The Flower Universe">
+      <!-- Painterly Floral Backdrop with Soft Sunlight Haze -->
+      <div class="garden-backdrop-wrap" aria-hidden="true">
+        <img src="assets/garden-bg.webp" alt="" class="garden-backdrop-img" loading="lazy">
+        <div class="garden-sunlight-overlay"></div>
+      </div>
+
+      <!-- Framing Cherry Blossom Branches -->
+      <div class="sakura-frame sakura-top-left" aria-hidden="true">
+        <img src="assets/sakura-branch.svg" alt="" loading="lazy">
+      </div>
+      <div class="sakura-frame sakura-top-right" aria-hidden="true">
+        <img src="assets/sakura-branch.svg" alt="" loading="lazy">
+      </div>
+
+      <!-- Gentle Animated Fireflies -->
+      <div class="fireflies-layer" aria-hidden="true">
+        <span class="firefly ff-1"></span>
+        <span class="firefly ff-2"></span>
+        <span class="firefly ff-3"></span>
+        <span class="firefly ff-4"></span>
+        <span class="firefly ff-5"></span>
+        <span class="firefly ff-6"></span>
+      </div>
+
+      <div class="scene-inner garden-inner">
+        <div class="garden-editorial-card glass-luxury" data-reveal>
+          <p class="eyebrow-tag">Chapter II &middot; The Sanctuary</p>
+          <h2 class="scene-heading">Welcome to Your Little Universe</h2>
+          <div class="floral-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span class="petal-mark">&#10047;</span>
+            <span class="line"></span>
           </div>
+          <p class="garden-message">
+            Somewhere between an ordinary day and an unexpected moment, someone became extraordinary.
+          </p>
         </div>
 
-        <div class="question-box glass-panel" data-reveal>
-          <div class="section-badge finale-badge">
-            <span class="badge-dot">💗</span>
-            <span class="badge-text">The Final Whisper</span>
+        <!-- Subtle Interactive Botanical Specimens & Butterflies -->
+        <div class="interactive-flora-row" data-reveal>
+          <button type="button" class="flora-specimen" data-whisper="Every rose in this garden blooms gently for your smile.">
+            <span class="flora-visual wind-sway">
+              <img src="assets/rose.svg" alt="Blush pink garden rose" loading="lazy">
+            </span>
+            <span class="flora-caption">Blush Rose</span>
+          </button>
+
+          <button type="button" class="flora-specimen flora-butterfly-btn" data-whisper="Soft wings carrying quiet wishes of warmth and peace.">
+            <span class="flora-visual butterfly-hover-wrap">
+              <img src="assets/butterfly.svg" alt="Delicate butterfly" class="gentle-flutter" loading="lazy">
+            </span>
+            <span class="flora-caption">Golden Wing</span>
+          </button>
+
+          <button type="button" class="flora-specimen" data-whisper="Cherry blossoms remind us how precious small, fleeting moments are.">
+            <span class="flora-visual wind-sway-alt">
+              <img src="assets/cherry-blossom.svg" alt="Cherry blossom flower" loading="lazy">
+            </span>
+            <span class="flora-caption">Cherry Blossom</span>
+          </button>
+        </div>
+
+        <p class="interaction-whisper" id="gardenWhisper" aria-live="polite">
+          Tap any bloom or butterfly to awaken a quiet wish
+        </p>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         SCENE 3 — A FEW WORDS FROM THE HEART
+         ===================================================== -->
+    <section id="scene-words" class="scene scene-words" data-scene-index="2" aria-label="Some Words From My Heart">
+      <div class="words-ambient-florals" aria-hidden="true">
+        <img src="assets/cherry-blossom.svg" alt="" class="glowing-flower gf-left" loading="lazy">
+        <img src="assets/rose.svg" alt="" class="glowing-flower gf-right" loading="lazy">
+      </div>
+
+      <div class="scene-inner words-inner">
+        <article class="words-editorial-panel" data-reveal>
+          <p class="eyebrow-tag">Chapter III &middot; Sincerity</p>
+          <h2 class="scene-heading">Some Words From My Heart</h2>
+          <div class="gold-hairline" aria-hidden="true"></div>
+
+          <div class="heart-prose-flow">
+            <p class="prose-stanza fade-stanza">
+              I know that sometimes things don&rsquo;t go exactly the way we want. Sometimes misunderstandings happen, and sometimes our words or actions may hurt someone without us realizing it.
+            </p>
+            <p class="prose-stanza fade-stanza">
+              I never wanted to make you feel that way.
+            </p>
+            <p class="prose-stanza fade-stanza">
+              You are important, and I genuinely wish I could make every misunderstanding disappear.
+            </p>
+            <p class="prose-stanza fade-stanza">
+              I&rsquo;m sorry for the moments when I made things difficult.
+            </p>
+            <p class="prose-stanza prose-closing fade-stanza">
+              I don&rsquo;t expect anything from you. I just wanted you to know what you mean to me.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PART 4 — SPECIAL LETTER SECTION (With Direct Mahakal Background)
+         ===================================================== -->
+    <section id="scene-letter" class="scene scene-letter" data-scene-index="3" aria-label="A Letter From My Heart">
+      <!-- Mahakal Divine Twilight Background Layer (Directly inside the Letter Section) -->
+      <div class="mahakal-section-backdrop" aria-hidden="true">
+        <img src="assets/mahakal-bg.webp" alt="Peaceful divine image of Lord Shiva Mahakal meditating under twilight moon" class="mahakal-bg-img" loading="lazy">
+        <div class="mahakal-divine-overlay"></div>
+        <div class="mahakal-spiritual-glow"></div>
+      </div>
+
+      <div class="scene-inner letter-section-inner">
+        <header class="letter-section-header" data-reveal>
+          <p class="eyebrow-tag divine-eyebrow">Chapter IV &middot; Prayer &amp; Heart</p>
+          <h2 class="scene-heading light-heading">A Letter From My Heart</h2>
+          <p class="letter-subtitle">Some feelings are too big for ordinary words.</p>
+        </header>
+
+        <!-- Closed 3D Envelope State -->
+        <div class="letter-stage" id="letterStage">
+          <div class="envelope-3d-shell" id="envelopeShell" role="button" tabindex="0" aria-label="Closed envelope with golden wax seal. Activate to open letter.">
+            <div class="envelope-3d-body">
+              <div class="env-back-panel"></div>
+              <div class="env-paper-peek">
+                <span class="peek-title">One of My Life&rsquo;s Most Unexpected Miracles</span>
+              </div>
+              <div class="env-side-left"></div>
+              <div class="env-side-right"></div>
+              <div class="env-bottom-flap"></div>
+              <div class="env-top-flap" id="envTopFlap"></div>
+
+              <div class="env-wax-seal" id="envWaxSeal">
+                <img src="assets/wax-seal.svg" alt="Golden wax seal">
+              </div>
+            </div>
+
+            <div class="envelope-cta-bar">
+              <button id="openLetterBtn" type="button" class="luxury-btn champagne-btn">
+                <span>Open My Letter</span>
+              </button>
+            </div>
           </div>
 
-          <h2 class="question-title">One Last Question, Malkin... <span class="pleading-emoji">🥺</span></h2>
-          <p class="question-subtitle">Have you forgiven me?</p>
+          <!-- Unfolded Realistic Cream-White Textured Letter Paper -->
+          <div class="unfolded-letter-wrapper hidden" id="unfoldedLetterWrapper" aria-live="polite">
+            <article class="cream-letter-paper">
+              <!-- Subtle Faded Mahakal Sacred Watermark Inside Paper -->
+              <div class="paper-watermark" aria-hidden="true">
+                <img src="assets/mahakal-watermark.svg" alt="" loading="lazy">
+              </div>
 
-          <!-- Interactive Choice Buttons -->
-          <div class="choice-buttons-container" id="choiceContainer">
-            <!-- YES BUTTON -->
-            <button id="yesBtn" class="choice-btn yes-button" aria-label="Forgive - YES">
-              <span class="btn-heart-beat">💖</span>
-              <span class="btn-label-text">YES</span>
-              <span class="btn-sub-label">Forever & Always</span>
-            </button>
+              <!-- Quick Reader Controls -->
+              <div class="letter-toolbar">
+                <button id="readAllNowBtn" type="button" class="text-utility-btn">
+                  Read Entire Letter Immediately
+                </button>
+                <button id="foldLetterBtn" type="button" class="text-utility-btn">
+                  Fold Envelope
+                </button>
+              </div>
 
-            <!-- PLAYFUL NO BUTTON -->
-            <button id="noBtn" class="choice-btn no-button" aria-label="Not yet - NO">
-              <span class="btn-label-text">NO</span>
-              <span class="btn-sub-label">🙈</span>
+              <div class="letter-paper-body">
+                <h3 class="letter-title">One of My Life&rsquo;s Most Unexpected Miracles</h3>
+                <div class="letter-title-rule" aria-hidden="true"></div>
+
+                <p class="letter-salutation letter-para">Dear Malkin,</p>
+
+                <p class="letter-para">One of life&rsquo;s most unexpected miracles is you.</p>
+
+                <p class="letter-para">
+                  Not because you&rsquo;re different from everyone else, but simply because you&rsquo;re exactly the way you are. And that&rsquo;s what makes you so special to me.
+                </p>
+
+                <p class="letter-para">
+                  When I first met you last year, I never imagined that things would feel this different. But slowly, little by little, everything started changing. What once felt ordinary gradually became something truly special.
+                </p>
+
+                <p class="letter-para">
+                  Do you know how much I love you? Sometimes, expressing that love is even harder than feeling it. No matter how many words I think of, they never seem enough to describe what&rsquo;s in my heart.
+                </p>
+
+                <p class="letter-para letter-sacred-mention">
+                  Whenever I think about you, I remember those moments when I prayed to Mahakal and asked for you.
+                </p>
+
+                <p class="letter-para">
+                  I&rsquo;ve imagined a life with you &mdash; a life where you and I share our happiness, little moments and even our difficult days.
+                </p>
+
+                <p class="letter-para">
+                  I&rsquo;ve fallen deeply in love with you, and I want to keep loving you.
+                </p>
+
+                <p class="letter-para">
+                  Even when you get upset with me, I want to make things right and try to bring your smile back. I want to care for you, understand you and be there for you.
+                </p>
+
+                <p class="letter-para">
+                  There is so much I would be willing to do for you. I could write an entire book about you, but I feel like even its pages would fall short.
+                </p>
+
+                <p class="letter-para">
+                  And at the end, there is just one thing I want you to know:
+                </p>
+
+                <p class="letter-para letter-love-declaration">
+                  &ldquo;I LOVE YOU.&rdquo;
+                </p>
+
+                <p class="letter-para letter-love-continuation">
+                  And I want to love you more every day.
+                </p>
+
+                <!-- Personal Handwritten-Style Signature Area (Configurable) -->
+                <footer class="letter-signature-area letter-para">
+                  <div class="signature-heart-icon">
+                    <img src="assets/paper-heart.svg" alt="" loading="lazy">
+                  </div>
+                  <div class="signature-lines">
+                    <span id="signatureClosing" class="signature-closing-phrase">With all the sincerity in my heart,</span>
+                    <span id="signatureName" class="signature-handwriting">Always yours</span>
+                  </div>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PART 5 — SKY FULL OF DREAMS
+         ===================================================== -->
+    <section id="scene-sky" class="scene scene-sky" data-scene-index="4" aria-label="Sky Full of Dreams">
+      <div class="midnight-cosmos" aria-hidden="true">
+        <div class="starfield-twinkles" id="starfieldTwinkles"></div>
+        <div class="constellation-layer">
+          <img src="assets/constellation.svg" alt="" loading="lazy">
+        </div>
+        <div class="sky-moon-wrap">
+          <img src="assets/crescent-moon.svg" alt="" class="sky-crescent-moon" loading="lazy">
+        </div>
+        <div class="sky-cloud sc-1">
+          <img src="assets/cloud.svg" alt="" loading="lazy">
+        </div>
+        <div class="sky-cloud sc-2">
+          <img src="assets/cloud.svg" alt="" loading="lazy">
+        </div>
+        <!-- Active Shooting Star Layer -->
+        <div class="shooting-stars-stage" id="shootingStarsStage"></div>
+      </div>
+
+      <div class="scene-inner sky-inner">
+        <div class="sky-glass-card" data-reveal>
+          <p class="eyebrow-tag night-eyebrow">Chapter V &middot; Midnight Cosmos</p>
+          <h2 class="scene-heading light-heading">Somewhere Among a Million Stars</h2>
+          <div class="starlight-divider" aria-hidden="true">
+            <span>&#10022;</span>
+            <span class="star-line"></span>
+            <span>&#10022;</span>
+          </div>
+          <p class="sky-quote">
+            Even in a universe this big, some people become the most beautiful part of our little world.
+          </p>
+
+          <div class="sky-interactive-bar">
+            <button id="launchShootingStarBtn" type="button" class="luxury-btn starlight-btn">
+              <span>Send a Shooting Star</span>
             </button>
           </div>
+          <p class="sky-wish-note" id="skyWishNote" aria-live="polite">
+            Tap the night sky or button to make a gentle wish
+          </p>
+        </div>
+      </div>
+    </section>
 
-          <!-- Playful dodge commentary bubble -->
-          <div class="dodge-commentary" id="dodgeCommentary" aria-live="polite"></div>
+
+    <!-- =====================================================
+         PART 6 — A LITTLE HAPPINESS BREAK
+         ===================================================== -->
+    <section id="scene-happiness" class="scene scene-happiness" data-scene-index="5" aria-label="A Little Happiness Break">
+      <div class="happiness-florals" aria-hidden="true">
+        <img src="assets/cherry-blossom.svg" alt="" class="float-bloom fb-1" loading="lazy">
+        <img src="assets/cherry-blossom.svg" alt="" class="float-bloom fb-2" loading="lazy">
+        <img src="assets/butterfly.svg" alt="" class="happy-butterfly" loading="lazy">
+      </div>
+
+      <div class="scene-inner happiness-inner">
+        <header class="happiness-header" data-reveal>
+          <p class="eyebrow-tag">Chapter VI &middot; Lightness</p>
+          <h2 class="scene-heading">Enough Seriousness... A Little Smile?</h2>
+        </header>
+
+        <div class="pastel-cards-grid" data-reveal>
+          <button type="button" class="pastel-charm-card card-blush" data-note="Wishing this moment brings a quiet smile.">
+            <div class="card-floral-badge">
+              <img src="assets/rose.svg" alt="" loading="lazy">
+            </div>
+            <p class="charm-card-text">&ldquo;Your smile deserves its own little universe.&rdquo;</p>
+            <span class="card-tap-cue">Tap for warmth</span>
+          </button>
+
+          <button type="button" class="pastel-charm-card card-lavender" data-note="May light moments find you effortlessly.">
+            <div class="card-floral-badge">
+              <img src="assets/butterfly.svg" alt="" loading="lazy">
+            </div>
+            <p class="charm-card-text">&ldquo;Sending you a pocket full of happiness.&rdquo;</p>
+            <span class="card-tap-cue">Tap for warmth</span>
+          </button>
+
+          <button type="button" class="pastel-charm-card card-cream" data-note="Today, tomorrow, and every day ahead.">
+            <div class="card-floral-badge">
+              <img src="assets/cherry-blossom.svg" alt="" loading="lazy">
+            </div>
+            <p class="charm-card-text">&ldquo;May your days always have a reason to smile.&rdquo;</p>
+            <span class="card-tap-cue">Tap for warmth</span>
+          </button>
+        </div>
+
+        <p class="happiness-feedback" id="happinessFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PART 7 — THE FINAL QUESTION
+         ===================================================== -->
+    <section id="scene-question" class="scene scene-question" data-scene-index="6" aria-label="The Final Question">
+      <div class="question-garden-lights" aria-hidden="true">
+        <div class="golden-aura-orb orb-1"></div>
+        <div class="golden-aura-orb orb-2"></div>
+        <img src="assets/rose.svg" alt="" class="finale-rose finale-rose-left" loading="lazy">
+        <img src="assets/rose.svg" alt="" class="finale-rose finale-rose-right" loading="lazy">
+      </div>
+
+      <div class="scene-inner question-inner">
+        <div class="question-panel glass-luxury" data-reveal>
+          <p class="eyebrow-tag">Chapter VII &middot; With Respect</p>
+          <h2 class="scene-heading">One Last Little Question...</h2>
+          <p class="final-question-main">Malkin, can we make things better?</p>
+          <p class="final-question-support">
+            I hope we can smile, talk, understand each other and create better memories. But I respect whatever you feel.
+          </p>
+
+          <div class="final-choices-row">
+            <button id="yesTalkBtn" type="button" class="luxury-btn primary-rose-btn final-choice-btn">
+              <span>YES, LET&rsquo;S TALK ❤️</span>
+            </button>
+
+            <button id="notYetBtn" type="button" class="luxury-btn soft-outline-btn final-choice-btn">
+              <span>NOT YET</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==============================================
-       RESPECTFUL "NO" MODAL DIALOGUE
-       ============================================== -->
-  <div id="noChoiceModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="noModalTitle">
-    <div class="modal-card glass-panel">
-      <div class="modal-heart-icon">❤️</div>
-      <h3 id="noModalTitle" class="modal-heading">That's okay, Malkin. ❤️</h3>
-      <p class="modal-text">Take your time. Your feelings matter, and I respect that completely.</p>
-      <p class="modal-subtext">No matter what, I still wish you genuine smiles and peace every single day. 🌸</p>
-      
-      <div class="modal-actions">
-        <button id="closeNoModalBtn" class="glass-pill-btn">I Appreciate It 🌸</button>
-        <button id="reconsiderBtn" class="primary-magic-btn modal-yes-btn">Actually, I Forgive You! 💖</button>
+
+  <!-- =====================================================
+       PART 8A — HAPPY ENDING OVERLAY (YES, LET'S TALK)
+       ===================================================== -->
+  <div id="happyEndingOverlay" class="outcome-overlay happy-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="happyEndingTitle">
+    <div class="happy-golden-glow" aria-hidden="true"></div>
+    <div class="happy-blooms-decor" aria-hidden="true">
+      <img src="assets/rose.svg" alt="" class="happy-rose hr-1" loading="lazy">
+      <img src="assets/cherry-blossom.svg" alt="" class="happy-rose hr-2" loading="lazy">
+      <img src="assets/rose.svg" alt="" class="happy-rose hr-3" loading="lazy">
+    </div>
+
+    <div class="outcome-card happy-card">
+      <div class="outcome-heart-emblem" aria-hidden="true">
+        <img src="assets/paper-heart.svg" alt="">
+      </div>
+
+      <h2 id="happyEndingTitle" class="happy-main-msg">That Means a Lot. ❤️</h2>
+      <p class="happy-support-msg">
+        Let&rsquo;s Talk, Laugh, Chill, and make better memories &mdash; one little moment at a time.
+      </p>
+      <div class="gold-hairline" aria-hidden="true"></div>
+      <p class="happy-final-msg">
+        Thank you for being a beautiful part of this little universe.
+      </p>
+      <p class="happy-closing-sign">Made With Love.</p>
+
+      <div class="outcome-actions">
+        <button id="replayHappyBtn" type="button" class="luxury-btn primary-rose-btn">
+          <span>Replay Celebration</span>
+        </button>
+        <button id="closeHappyBtn" type="button" class="luxury-btn soft-outline-btn">
+          <span>Return to Universe</span>
+        </button>
       </div>
     </div>
   </div>
 
 
-  <!-- ==============================================
-       SECTION 9: THE YES CELEBRATION — THE HAPPY ENDING 🎉
-       ============================================== -->
-  <div id="celebrationOverlay" class="celebration-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="celebrationMainTitle">
-    <div class="celebration-vignette" aria-hidden="true"></div>
-
-    <div class="celebration-center-card glass-panel">
-      <div class="celebration-heart-beacon">
-        <span class="big-celebrate-heart">💖</span>
-        <div class="sparkle-ring" aria-hidden="true"></div>
+  <!-- =====================================================
+       PART 8B — RESPECTFUL "NOT YET" RESPONSE OVERLAY
+       ===================================================== -->
+  <div id="notYetOverlay" class="outcome-overlay calm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="notYetTitle">
+    <div class="outcome-card calm-card">
+      <div class="calm-blossom-emblem" aria-hidden="true">
+        <img src="assets/cherry-blossom.svg" alt="">
       </div>
 
-      <!-- Sequential Celebratory Messages -->
-      <div class="celebration-messages-stream" id="celebrationStream">
-        <div class="stream-msg msg-1 active">
-          <h2 id="celebrationMainTitle" class="celebrate-huge-title">YAYYYYY! <span class="yay-emoji">🥹💗</span></h2>
-          <p class="celebrate-p">Thank you for giving this moment a chance!</p>
-        </div>
+      <h2 id="notYetTitle" class="calm-heading">I Understand</h2>
+      <p class="calm-message">
+        That&rsquo;s okay. Take your time. Your feelings matter, and there is no pressure.
+      </p>
 
-        <div class="stream-msg msg-2">
-          <h3 class="celebrate-mid-title">Okayyy! Ab itni serious baatein ho gayi...</h3>
-          <p class="celebrate-p">Let's talk, laugh, chill, share silly jokes and have lots of fun! <span class="laugh-emoji">😂</span></p>
-        </div>
-
-        <div class="stream-msg msg-3">
-          <h3 class="celebrate-mid-title">Good vibes, happy smiles and beautiful moments ahead! <span class="blossom-emoji">🌸</span></h3>
-        </div>
-
-        <div class="stream-msg msg-4">
-          <h2 class="final-farewell-title">Keep Smiling, Malkin! 💗</h2>
-          <p class="final-farewell-sub">Sending you lots of flowers, happiness and positive vibes. <span class="tulip-emoji">🌷</span></p>
-        </div>
-      </div>
-
-      <div class="celebration-actions">
-        <button id="nextCelebrationMsgBtn" class="primary-magic-btn celebrate-next-btn">
-          <span>Continue 🌸</span>
+      <div class="outcome-actions">
+        <button id="revisitLetterBtn" type="button" class="luxury-btn champagne-btn">
+          <span>Read the Letter Again</span>
         </button>
-        <button id="replayCelebrationBtn" class="glass-pill-btn hidden">
-          <span>Replay Celebration 🎉</span>
-        </button>
-        <button id="closeCelebrationBtn" class="glass-pill-btn">
-          <span>Return To Universe 🌟</span>
+        <button id="closeNotYetBtn" type="button" class="luxury-btn soft-outline-btn">
+          <span>Close Respectfully</span>
         </button>
       </div>
     </div>
   </div>
+
 
   <footer class="universe-footer" role="contentinfo">
-    <div class="footer-content">
-      <p>Created with love, genuine effort and care for <strong>Malkin</strong> 🌸</p>
-      <p class="footer-sub">May your days always be filled with warmth, smiles, and stardust ✨</p>
-    </div>
+    <p class="footer-title">Malkin &mdash; A World Made Just For You</p>
+    <p class="footer-note">Crafted with care, sincerity, and quiet prayers.</p>
   </footer>
 
   <script src="script.js"></script>
