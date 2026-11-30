@@ -86,6 +86,15 @@
       <div class="welcome-atmosphere" aria-hidden="true">
         <div class="cinematic-light-bloom bloom-top"></div>
         <div class="cinematic-light-bloom bloom-center"></div>
+        <div class="welcome-floral welcome-sakura">
+          <img src="assets/sakura-branch.svg" alt="">
+        </div>
+        <div class="welcome-floral welcome-rose-left">
+          <img src="assets/rose.svg" alt="">
+        </div>
+        <div class="welcome-floral welcome-rose-right">
+          <img src="assets/rose.svg" alt="">
+        </div>
         <div class="welcome-butterfly bf-a">
           <img src="assets/butterfly.svg" alt="">
         </div>
@@ -95,7 +104,10 @@
       </div>
 
       <div class="scene-inner welcome-inner">
-        <p class="eyebrow-tag reveal-stagger" style="--delay: 0.1s">Chapter I &middot; The Beginning</p>
+        <div class="welcome-crest reveal-stagger" style="--delay: 0.05s" aria-hidden="true">
+          <img src="assets/paper-heart.svg" alt="">
+        </div>
+        <p class="eyebrow-tag reveal-stagger" style="--delay: 0.15s">Chapter I &middot; The Beginning</p>
         <h1 class="welcome-name-title reveal-stagger" style="--delay: 0.35s">MALKIN</h1>
         <p class="welcome-subtitle reveal-stagger" style="--delay: 0.6s">&ldquo;A World Made Just For You&rdquo;</p>
         <div class="gold-hairline reveal-stagger" style="--delay: 0.8s" aria-hidden="true"></div>
@@ -104,7 +116,7 @@
         </p>
 
         <div class="welcome-cta-wrap reveal-stagger" style="--delay: 1.25s">
-          <button id="enterUniverseBtn" type="button" class="luxury-btn primary-rose-btn">
+          <button id="enterUniverseBtn" type="button" class="luxury-btn primary-rose-btn btn-shimmer">
             <span>Enter Your Little Universe</span>
             <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"></path>
@@ -126,6 +138,7 @@
       <!-- Painterly Floral Backdrop with Soft Sunlight Haze -->
       <div class="garden-backdrop-wrap" aria-hidden="true">
         <img src="assets/garden-bg.webp" alt="" class="garden-backdrop-img" loading="lazy">
+        <div class="garden-sunbeams"></div>
         <div class="garden-sunlight-overlay"></div>
       </div>
 
@@ -203,13 +216,18 @@
 
       <div class="scene-inner words-inner">
         <article class="words-editorial-panel" data-reveal>
+          <img src="assets/corner-flourish.svg" alt="" class="card-corner cc-tl" aria-hidden="true" loading="lazy">
+          <img src="assets/corner-flourish.svg" alt="" class="card-corner cc-tr" aria-hidden="true" loading="lazy">
+          <img src="assets/corner-flourish.svg" alt="" class="card-corner cc-bl" aria-hidden="true" loading="lazy">
+          <img src="assets/corner-flourish.svg" alt="" class="card-corner cc-br" aria-hidden="true" loading="lazy">
+
           <p class="eyebrow-tag">Chapter III &middot; Sincerity</p>
           <h2 class="scene-heading">Some Words From My Heart</h2>
           <div class="gold-hairline" aria-hidden="true"></div>
 
           <div class="heart-prose-flow">
             <p class="prose-stanza fade-stanza">
-              I know that sometimes things don&rsquo;t go exactly the way we want. Sometimes misunderstandings happen, and sometimes our words or actions may hurt someone without us realizing it.
+              <span class="drop-cap-letter">I</span> know that sometimes things don&rsquo;t go exactly the way we want. Sometimes misunderstandings happen, and sometimes our words or actions may hurt someone without us realizing it.
             </p>
             <p class="prose-stanza fade-stanza">
               I never wanted to make you feel that way.
@@ -238,6 +256,12 @@
         <img src="assets/mahakal-bg.webp" alt="Peaceful divine image of Lord Shiva Mahakal meditating under twilight moon" class="mahakal-bg-img" loading="lazy">
         <div class="mahakal-divine-overlay"></div>
         <div class="mahakal-spiritual-glow"></div>
+        <div class="mahakal-light-motes">
+          <span class="sacred-mote sm-1"></span>
+          <span class="sacred-mote sm-2"></span>
+          <span class="sacred-mote sm-3"></span>
+          <span class="sacred-mote sm-4"></span>
+        </div>
       </div>
 
       <div class="scene-inner letter-section-inner">
@@ -260,13 +284,17 @@
               <div class="env-bottom-flap"></div>
               <div class="env-top-flap" id="envTopFlap"></div>
 
+              <!-- Delicate Silk Champagne Ribbon Under Wax Seal -->
+              <div class="env-silk-ribbon-h" aria-hidden="true"></div>
+              <div class="env-silk-ribbon-v" aria-hidden="true"></div>
+
               <div class="env-wax-seal" id="envWaxSeal">
                 <img src="assets/wax-seal.svg" alt="Golden wax seal">
               </div>
             </div>
 
             <div class="envelope-cta-bar">
-              <button id="openLetterBtn" type="button" class="luxury-btn champagne-btn">
+              <button id="openLetterBtn" type="button" class="luxury-btn champagne-btn btn-shimmer">
                 <span>Open My Letter</span>
               </button>
             </div>
@@ -274,7 +302,12 @@
 
           <!-- Unfolded Realistic Cream-White Textured Letter Paper -->
           <div class="unfolded-letter-wrapper hidden" id="unfoldedLetterWrapper" aria-live="polite">
-            <article class="cream-letter-paper">
+            <article class="cream-letter-paper red-ink-letter">
+              <img src="assets/corner-flourish.svg" alt="" class="card-corner cc-tl" aria-hidden="true" loading="lazy">
+              <img src="assets/corner-flourish.svg" alt="" class="card-corner cc-tr" aria-hidden="true" loading="lazy">
+              <img src="assets/corner-flourish.svg" alt="" class="card-corner cc-bl" aria-hidden="true" loading="lazy">
+              <img src="assets/corner-flourish.svg" alt="" class="card-corner cc-br" aria-hidden="true" loading="lazy">
+
               <!-- Subtle Faded Mahakal Sacred Watermark Inside Paper -->
               <div class="paper-watermark" aria-hidden="true">
                 <img src="assets/mahakal-watermark.svg" alt="" loading="lazy">
@@ -365,6 +398,7 @@
          ===================================================== -->
     <section id="scene-sky" class="scene scene-sky" data-scene-index="4" aria-label="Sky Full of Dreams">
       <div class="midnight-cosmos" aria-hidden="true">
+        <div class="milkyway-nebula"></div>
         <div class="starfield-twinkles" id="starfieldTwinkles"></div>
         <div class="constellation-layer">
           <img src="assets/constellation.svg" alt="" loading="lazy">
@@ -476,7 +510,7 @@
           </p>
 
           <div class="final-choices-row">
-            <button id="yesTalkBtn" type="button" class="luxury-btn primary-rose-btn final-choice-btn">
+            <button id="yesTalkBtn" type="button" class="luxury-btn primary-rose-btn btn-shimmer final-choice-btn">
               <span>YES, LET&rsquo;S TALK ❤️</span>
             </button>
 

@@ -219,12 +219,35 @@
       this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       this.ambientItems = [];
+      this.cursorDust = [];
       this.celebrationItems = [];
 
       this.resize();
       this.populateAmbient();
       this.bindLifecycle();
+      this.bindCursorDust();
       this.renderAmbient();
+    }
+
+    bindCursorDust() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      let lastDust = 0;
+      window.addEventListener('mousemove', (e) => {
+        if (state.reducedMotion) return;
+        const now = Date.now();
+        if (now - lastDust < 55) return;
+        lastDust = now;
+
+        if (this.cursorDust.length >= 20) this.cursorDust.shift();
+        this.cursorDust.push({
+          x: e.clientX + (Math.random() - 0.5) * 8,
+          y: e.clientY + (Math.random() - 0.5) * 8,
+          r: Math.random() * 2 + 1.2,
+          vy: Math.random() * 0.45 + 0.15,
+          life: 1.0,
+          isGold: Math.random() > 0.4
+        });
+      }, { passive: true });
     }
 
     resize() {
@@ -338,6 +361,23 @@
           this.ambCtx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
           this.ambCtx.fill();
         }
+      }
+
+      // Render gentle fading cursor stardust
+      for (let j = this.cursorDust.length - 1; j >= 0; j--) {
+        const d = this.cursorDust[j];
+        d.y += d.vy;
+        d.life -= 0.032;
+        if (d.life <= 0) {
+          this.cursorDust.splice(j, 1);
+          continue;
+        }
+        this.ambCtx.fillStyle = d.isGold
+          ? `rgba(216, 178, 92, ${d.life * 0.65})`
+          : `rgba(214, 90, 123, ${d.life * 0.55})`;
+        this.ambCtx.beginPath();
+        this.ambCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        this.ambCtx.fill();
       }
 
       if (!state.reducedMotion) {
@@ -746,6 +786,33 @@
   }
 
   // =========================================================================
+  // SUBTLE PARALLAX DEPTH (Lightweight GPU transform)
+  // =========================================================================
+  function initParallax() {
+    const moonEl = document.querySelector('.sky-moon-wrap');
+    const gardenImg = document.querySelector('.garden-backdrop-img');
+    if (!moonEl && !gardenImg) return;
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (state.reducedMotion || ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (moonEl) {
+          const offset = Math.max(-24, Math.min(24, (y - 2400) * 0.025));
+          moonEl.style.transform = `translate3d(0, ${offset}px, 0)`;
+        }
+        if (gardenImg) {
+          const gOffset = Math.max(-20, Math.min(20, (y - 800) * 0.03));
+          gardenImg.style.transform = `translate3d(0, ${gOffset}px, 0) scale(1.04)`;
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  // =========================================================================
   // BOOTSTRAP
   // =========================================================================
   document.addEventListener('DOMContentLoaded', () => {
@@ -757,5 +824,6 @@
     initHappinessBreak();
     initFinale();
     initScrollReveals();
+    initParallax();
   });
 })();
